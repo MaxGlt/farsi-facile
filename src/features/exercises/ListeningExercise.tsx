@@ -11,6 +11,7 @@ import { isCorrectAnswer } from "@/lib/persian";
 import { shuffle } from "@/lib/random";
 import type { PlayResult } from "@/lib/audio";
 import { PersianInput } from "./PersianInput";
+import { WritingHelp } from "./WritingHelp";
 import { optionClass, vocabOf, type ExerciseProps } from "./types";
 
 export function ListeningExercise({ exercise, vocab, locked, onResult }: ExerciseProps<"listening">) {
@@ -53,7 +54,10 @@ export function ListeningExercise({ exercise, vocab, locked, onResult }: Exercis
           ))}
         </div>
       ) : (
-        <PersianInput value={typed} onChange={setTyped} onSubmit={check} disabled={locked} label="Ce que tu as entendu, en persan" />
+        <>
+          <WritingHelp word={target} disabled={locked} />
+          <PersianInput value={typed} onChange={setTyped} onSubmit={check} disabled={locked} label="Ce que tu as entendu, en persan" />
+        </>
       )}
 
       {!locked && (

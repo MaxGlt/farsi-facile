@@ -164,7 +164,7 @@
       "id": "a1-05-ex4",
       "type": "typing",
       "promptFr": "Écris « mère » en persan.",
-      "answer": "مادر"
+      "answer": "مادر", "vocabId": "madar"
     },
     {
       "id": "a1-05-ex5",

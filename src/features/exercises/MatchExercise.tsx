@@ -5,6 +5,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { PersianText } from "@/components/persian/PersianText";
+import { MixedText } from "@/components/persian/MixedText";
 import { shuffle } from "@/lib/random";
 import { vocabOf, type ExerciseProps } from "./types";
 
@@ -48,7 +49,7 @@ export function MatchExercise({ exercise, vocab, locked, onResult }: ExercisePro
 
   return (
     <div className="flex flex-col gap-5">
-      <h2 className="text-xl font-bold">{exercise.promptFr}</h2>
+      <h2 className="text-xl font-bold"><MixedText text={exercise.promptFr} /></h2>
       <div className="grid grid-cols-2 gap-3">
         <ul className="flex flex-col gap-3" aria-label="Mots persans">
           {left.map((id) => (

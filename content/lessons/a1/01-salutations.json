@@ -121,7 +121,7 @@
     },
     {
       "id": "a1-01-ex7", "type": "mcq", "direction": "fr-to-fa",
-      "promptFr": "Ton ami te dit « مرسی ». Que lui réponds-tu ?",
+      "promptFr": "Ton ami te dit « مرسی » (mersi). Que lui réponds-tu ?",
       "options": ["khahesh-mikonam", "mersi", "khodahafez"], "answer": "khahesh-mikonam"
     },
     {
@@ -132,7 +132,7 @@
     {
       "id": "a1-01-ex4", "type": "typing",
       "promptFr": "Écris « bonjour » en persan.",
-      "answer": "سلام"
+      "answer": "سلام", "vocabId": "salam"
     },
     {
       "id": "a1-01-ex5", "type": "listening", "mode": "choose", "vocabId": "khodahafez",

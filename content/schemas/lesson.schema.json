@@ -264,6 +264,49 @@
                   "type": "string",
                   "minLength": 1
                 }
+              },
+              "vocabId": {
+                "description": "Mot du vocabulaire attendu : sa prononciation est affichée en aide. Si la réponse n'est pas dans le vocabulaire, renseigner `hint`.",
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "hint": {
+                "description": "Mot attendu, quand il n'est pas dans le vocabulaire de la leçon",
+                "type": "object",
+                "properties": {
+                  "fa": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Orthographe persane usuelle, sans voyelles courtes"
+                  },
+                  "faVowelled": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Même texte avec les harakat (ـَ ـِ ـُ ـْ) pour les débutants"
+                  },
+                  "translit": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Translittération francisée (â, ch, kh, tch, dj…)"
+                  },
+                  "romanization": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Romanisation standard (ā, š, x, č, ǰ…)"
+                  },
+                  "fr": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Traduction française"
+                  }
+                },
+                "required": [
+                  "fa",
+                  "faVowelled",
+                  "translit",
+                  "romanization",
+                  "fr"
+                ]
               }
             },
             "required": [

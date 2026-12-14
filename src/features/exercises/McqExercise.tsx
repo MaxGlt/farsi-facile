@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { AudioButton } from "@/components/persian/AudioButton";
 import { PersianText } from "@/components/persian/PersianText";
+import { MixedText } from "@/components/persian/MixedText";
 import { shuffle } from "@/lib/random";
 import { optionClass, vocabOf, type ExerciseProps } from "./types";
 
@@ -25,7 +26,7 @@ export function McqExercise({ exercise, vocab, locked, onResult }: ExerciseProps
 
   return (
     <div className="flex flex-col gap-5">
-      <h2 className="text-xl font-bold">{exercise.promptFr}</h2>
+      <h2 className="text-xl font-bold"><MixedText text={exercise.promptFr} /></h2>
 
       {faToFr && (
         <div className="flex items-center justify-center gap-4 rounded-2xl bg-white p-4 shadow-sm">

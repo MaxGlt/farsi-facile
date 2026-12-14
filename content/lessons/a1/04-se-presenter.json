@@ -170,7 +170,7 @@
       "id": "a1-04-ex4",
       "type": "mcq",
       "direction": "fr-to-fa",
-      "promptFr": "On te demande « اهل کجا هستید؟ ». Que réponds-tu ?",
+      "promptFr": "On te demande « اهل کجا هستید؟ » (ahl-e kodjâ hastid ?). Que réponds-tu ?",
       "options": [
         "man-faransavi-hastam",
         "khoshbakhtam",
@@ -182,7 +182,8 @@
       "id": "a1-04-ex5",
       "type": "typing",
       "promptFr": "Écris « persan » (la langue) en persan.",
-      "answer": "فارسی"
+      "answer": "فارسی",
+      "hint": {"fa": "فارسی", "faVowelled": "فارسی", "translit": "fârsi", "romanization": "fārsi", "fr": "persan (la langue)"}
     },
     {
       "id": "a1-04-ex6",

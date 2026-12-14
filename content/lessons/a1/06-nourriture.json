@@ -176,7 +176,7 @@
       "id": "a1-06-ex5",
       "type": "typing",
       "promptFr": "Écris « eau » en persan.",
-      "answer": "آب"
+      "answer": "آب", "vocabId": "ab"
     },
     {
       "id": "a1-06-ex6",

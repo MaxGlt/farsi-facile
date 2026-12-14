@@ -34,7 +34,7 @@
       { "vocabId": "dah", "with": "fr" }
     ] },
     { "id": "a1-02-ex3", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Quel est ce nombre ?", "options": ["shesh", "hasht", "chahar"], "answer": "hasht" },
-    { "id": "a1-02-ex4", "type": "typing", "promptFr": "Écris « deux » en persan.", "answer": "دو" },
+    { "id": "a1-02-ex4", "type": "typing", "promptFr": "Écris « deux » en persan.", "answer": "دو", "vocabId": "do" },
     { "id": "a1-02-ex5", "type": "listening", "mode": "choose", "vocabId": "noh", "options": ["noh", "dah", "do"] },
     { "id": "a1-02-ex6", "type": "listening", "mode": "transcribe", "vocabId": "panj" }
   ]

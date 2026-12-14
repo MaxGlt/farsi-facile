@@ -2,28 +2,8 @@
  * Encadré « Le saviez-vous ? » : une anecdote culturelle ou historique,
  * toujours accompagnée de ses sources (lien cliquable quand il y en a un).
  */
+import { MixedText } from "@/components/persian/MixedText";
 import type { Anecdote } from "@/schemas/content";
-
-/** Suite de mots en écriture persane (lettres, signes, demi-espaces), espaces compris entre deux mots. */
-const PERSIAN_RUN = /([\u0600-\u06FF\u200C]+(?:[ \u200C]+[\u0600-\u06FF\u200C]+)*)/;
-
-/**
- * Isole chaque passage persan d'un texte français : sens de lecture droite-gauche
- * et police persane, sans perturber la ponctuation française qui l'entoure.
- */
-function MixedText({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(PERSIAN_RUN).map((part, i) =>
-        i % 2 === 1 ? (
-          <bdi key={i} lang="fa" dir="rtl" className="font-fa text-[1.1em]">{part}</bdi>
-        ) : (
-          part
-        ),
-      )}
-    </>
-  );
-}
 
 export function AnecdoteCard({ anecdote, compact = false }: { anecdote: Anecdote; compact?: boolean }) {
   return (

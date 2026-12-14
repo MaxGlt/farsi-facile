@@ -90,6 +90,12 @@ const TypingSchema = z.object({
   promptFr: NonEmpty,
   answer: NonEmpty,
   acceptedAnswers: z.array(NonEmpty).optional(),
+  vocabId: Id.optional().describe(
+    "Mot du vocabulaire attendu : sa prononciation est affichée en aide. Si la réponse n'est pas dans le vocabulaire, renseigner `hint`.",
+  ),
+  hint: WordSchema.pick({ fa: true, faVowelled: true, translit: true, romanization: true, fr: true })
+    .optional()
+    .describe("Mot attendu, quand il n'est pas dans le vocabulaire de la leçon"),
 });
 
 const ListeningSchema = z.object({

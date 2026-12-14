@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { anecdoteOfTheDay, anecdotes, lessons, letters, vocabById } from "@/lib/content";
-import { stripTatweel } from "@/lib/persian";
+import { isCorrectAnswer, stripTatweel } from "@/lib/persian";
 
 describe("fichiers référencés", () => {
   const assets = [
@@ -119,4 +119,26 @@ describe("anecdotes", () => {
     expect(anecdoteOfTheDay("2026-12-14")).toBe(anecdoteOfTheDay("2026-12-14"));
     expect(anecdoteOfTheDay("2026-12-15")).not.toBe(anecdoteOfTheDay("2026-12-14"));
   });
+});
+
+describe("aide aux débutants dans les exercices", () => {
+  const PERSIAN = /[؀-ۿ]/;
+
+  it.each(lessons.flatMap((l) => l.exercises.filter((e) => e.type === "typing").map((e) => [e.id, l, e] as const)))(
+    "%s : l'exercice d'écriture indique le mot attendu (vocabId ou hint)",
+    (_, lesson, ex) => {
+      if (ex.type !== "typing") return;
+      const word = ex.vocabId ? lesson.vocabulary.find((v) => v.id === ex.vocabId) : ex.hint;
+      expect(word, "ajouter vocabId ou hint").toBeDefined();
+      expect(isCorrectAnswer(ex.answer, [word!.fa]), "le mot indiqué doit être la réponse").toBe(true);
+    },
+  );
+
+  it.each(lessons.flatMap((l) => l.exercises.map((e) => [e.id, e] as const)))(
+    "%s : une consigne qui cite du persan donne sa prononciation entre parenthèses",
+    (_, ex) => {
+      if (!("promptFr" in ex) || !PERSIAN.test(ex.promptFr)) return;
+      expect(ex.promptFr).toMatch(/\([^)]*[a-zâêîôû][^)]*\)/);
+    },
+  );
 });

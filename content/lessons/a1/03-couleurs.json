@@ -31,7 +31,7 @@
     ] },
     { "id": "a1-03-ex2", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Comment dit-on « vert » ?", "options": ["sabz", "sefid", "zard"], "answer": "sabz" },
     { "id": "a1-03-ex3", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Que veut dire cette phrase ?", "options": ["che-rangi-ast", "rang", "abi"], "answer": "che-rangi-ast" },
-    { "id": "a1-03-ex4", "type": "typing", "promptFr": "Écris « vert » en persan.", "answer": "سبز" },
+    { "id": "a1-03-ex4", "type": "typing", "promptFr": "Écris « vert » en persan.", "answer": "سبز", "vocabId": "sabz" },
     { "id": "a1-03-ex5", "type": "listening", "mode": "choose", "vocabId": "sefid", "options": ["sefid", "siah", "sabz"] }
   ]
 }
