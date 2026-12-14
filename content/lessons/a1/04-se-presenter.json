@@ -1,0 +1,205 @@
+{
+  "$schema": "../../schemas/lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "a1-04-se-presenter",
+  "level": "A1",
+  "order": 4,
+  "title": {
+    "fr": "Se présenter",
+    "fa": "معرفی"
+  },
+  "descriptionFr": "Dire son nom, sa nationalité, ce qu'on fait, et demander la même chose aux autres.",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "a1-03-couleurs"
+  ],
+  "objectivesFr": [
+    "Demander le nom de quelqu'un, poliment ou familièrement",
+    "Dire d'où l'on vient et ce que l'on fait",
+    "Prévenir qu'on parle un peu persan"
+  ],
+  "vocabulary": [
+    {
+      "id": "esm-e-shoma-chist",
+      "fa": "اسم شما چیست؟",
+      "faVowelled": "اِسمِ شُما چیست؟",
+      "tts": "اسمِ شما چیست؟",
+      "translit": "esm-e chomâ tchist ?",
+      "romanization": "esm-e šomā čist?",
+      "fr": "Comment vous appelez-vous ?",
+      "register": "formel",
+      "audio": "audio/lessons/a1-04/esm-e-shoma-chist.mp3",
+      "usageFr": "Avec un inconnu, un collègue, une personne plus âgée.",
+      "noteFr": "Mot à mot : « le nom de vous est quoi ? ». À l'oral, چیست devient souvent چیه (tchie)."
+    },
+    {
+      "id": "esmet-chie",
+      "fa": "اسمت چیه؟",
+      "faVowelled": "اِسمِت چیه؟",
+      "tts": "اِسمِت چیه؟",
+      "translit": "esmet tchie ?",
+      "romanization": "esmet čie?",
+      "fr": "Comment tu t'appelles ?",
+      "register": "familier",
+      "audio": "audio/lessons/a1-04/esmet-chie.mp3",
+      "usageFr": "Avec un enfant, un camarade, quelqu'un de ton âge dans un cadre détendu.",
+      "noteFr": "La terminaison ـت (-et) veut dire « ton » : اسمت, « ton nom »."
+    },
+    {
+      "id": "khoshbakhtam",
+      "fa": "خوشبختم",
+      "faVowelled": "خوشبَختَم",
+      "translit": "khochbakhtam",
+      "romanization": "xošbaxtam",
+      "fr": "Enchanté(e)",
+      "register": "neutre",
+      "audio": "audio/lessons/a1-04/khoshbakhtam.mp3",
+      "usageFr": "Juste après les présentations, avec tout le monde.",
+      "noteFr": "Mot à mot : « je suis heureux » ou « heureuse » : le persan n'a pas de masculin ni de féminin."
+    },
+    {
+      "id": "ahl-e-koja-hastid",
+      "fa": "اهل کجا هستید؟",
+      "faVowelled": "اَهلِ کُجا هَستید؟",
+      "tts": "اهلِ کجا هستید؟",
+      "translit": "ahl-e kodjâ hastid ?",
+      "romanization": "ahl-e kojā hastid?",
+      "fr": "D'où venez-vous ?",
+      "register": "formel",
+      "audio": "audio/lessons/a1-04/ahl-e-koja-hastid.mp3",
+      "usageFr": "Pour demander à quelqu'un sa ville ou son pays d'origine.",
+      "noteFr": "اهل veut dire « originaire de »."
+    },
+    {
+      "id": "man-faransavi-hastam",
+      "fa": "من فرانسوی هستم.",
+      "faVowelled": "مَن فَرانسَوی هَستَم.",
+      "translit": "man farânsavi hastam.",
+      "romanization": "man farānsavi hastam.",
+      "fr": "Je suis français(e).",
+      "register": "neutre",
+      "audio": "audio/lessons/a1-04/man-faransavi-hastam.mp3",
+      "usageFr": "Pour répondre à « d'où venez-vous ? ».",
+      "noteFr": "Les adjectifs ne s'accordent pas : « français » et « française » se disent tous deux فرانسوی. Belge : بلژیکی (beljiki), canadien : کانادایی (kânâdâyi)."
+    },
+    {
+      "id": "man-daneshju-hastam",
+      "fa": "من دانشجو هستم.",
+      "faVowelled": "مَن دانِشجو هَستَم.",
+      "translit": "man dânechdjou hastam.",
+      "romanization": "man dānešju hastam.",
+      "fr": "Je suis étudiant(e).",
+      "register": "neutre",
+      "audio": "audio/lessons/a1-04/man-daneshju-hastam.mp3",
+      "noteFr": "دانش (dânech) veut dire « savoir » : دانشجو, c'est « celui qui cherche le savoir »."
+    },
+    {
+      "id": "kami-farsi-baladam",
+      "fa": "کمی فارسی بلدم.",
+      "faVowelled": "کَمی فارسی بَلَدَم.",
+      "translit": "kami fârsi baladam.",
+      "romanization": "kami fārsi baladam.",
+      "fr": "Je parle un peu persan.",
+      "register": "neutre",
+      "audio": "audio/lessons/a1-04/kami-farsi-baladam.mp3",
+      "usageFr": "Pour prévenir ton interlocuteur que tu débutes.",
+      "noteFr": "Mot à mot : « je sais un peu de persan »."
+    },
+    {
+      "id": "va-shoma",
+      "fa": "و شما؟",
+      "faVowelled": "وَ شُما؟",
+      "tts": "وَ شما؟",
+      "translit": "va chomâ ?",
+      "romanization": "va šomā?",
+      "fr": "Et vous ?",
+      "register": "formel",
+      "audio": "audio/lessons/a1-04/va-shoma.mp3",
+      "usageFr": "Pour renvoyer la question poliment. Entre amis : و تو؟ (va to ?)."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a1-04-ex1",
+      "type": "mcq",
+      "direction": "fr-to-fa",
+      "promptFr": "Tu veux connaître le nom d'un inconnu. Que lui demandes-tu ?",
+      "options": [
+        "esm-e-shoma-chist",
+        "esmet-chie",
+        "ahl-e-koja-hastid"
+      ],
+      "answer": "esm-e-shoma-chist"
+    },
+    {
+      "id": "a1-04-ex2",
+      "type": "match",
+      "promptFr": "Associe chaque expression à sa traduction.",
+      "pairs": [
+        {
+          "vocabId": "khoshbakhtam",
+          "with": "fr"
+        },
+        {
+          "vocabId": "man-daneshju-hastam",
+          "with": "fr"
+        },
+        {
+          "vocabId": "va-shoma",
+          "with": "fr"
+        },
+        {
+          "vocabId": "kami-farsi-baladam",
+          "with": "fr"
+        }
+      ]
+    },
+    {
+      "id": "a1-04-ex3",
+      "type": "mcq",
+      "direction": "fa-to-fr",
+      "promptFr": "Que veut dire cette question ?",
+      "options": [
+        "ahl-e-koja-hastid",
+        "esmet-chie",
+        "man-faransavi-hastam"
+      ],
+      "answer": "ahl-e-koja-hastid"
+    },
+    {
+      "id": "a1-04-ex4",
+      "type": "mcq",
+      "direction": "fr-to-fa",
+      "promptFr": "On te demande « اهل کجا هستید؟ ». Que réponds-tu ?",
+      "options": [
+        "man-faransavi-hastam",
+        "khoshbakhtam",
+        "man-daneshju-hastam"
+      ],
+      "answer": "man-faransavi-hastam"
+    },
+    {
+      "id": "a1-04-ex5",
+      "type": "typing",
+      "promptFr": "Écris « persan » (la langue) en persan.",
+      "answer": "فارسی"
+    },
+    {
+      "id": "a1-04-ex6",
+      "type": "listening",
+      "mode": "choose",
+      "vocabId": "khoshbakhtam",
+      "options": [
+        "khoshbakhtam",
+        "kami-farsi-baladam",
+        "va-shoma"
+      ]
+    },
+    {
+      "id": "a1-04-ex7",
+      "type": "listening",
+      "mode": "transcribe",
+      "vocabId": "va-shoma"
+    }
+  ]
+}

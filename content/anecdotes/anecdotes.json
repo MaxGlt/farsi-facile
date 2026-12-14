@@ -1,0 +1,180 @@
+{
+  "$schema": "../schemas/anecdotes.schema.json",
+  "schemaVersion": 1,
+  "anecdotes": [
+    {
+      "id": "azur",
+      "titleFr": "Du persan à l'azur",
+      "textFr": "Le mot français « azur » vient du persan lâjvard (لاجورد), le nom du lapis-lazuli, cette pierre d'un bleu profond. Il est arrivé jusqu'à nous en passant par l'arabe puis le latin médiéval.",
+      "vocabIds": [
+        "abi"
+      ],
+      "sources": [
+        {
+          "label": "CNRTL, étymologie de « azur »",
+          "url": "https://www.cnrtl.fr/etymologie/azur"
+        }
+      ]
+    },
+    {
+      "id": "mots-francais-en-persan",
+      "titleFr": "Des mots français en persan",
+      "textFr": "مرسی n'est pas un cas isolé. Au XIXᵉ et au début du XXᵉ siècle, le persan a emprunté des centaines de mots au français : آسانسور (âsânsor, ascenseur), شوفر (chofer, chauffeur), کادو (kâdo, cadeau)…",
+      "vocabIds": [
+        "mersi"
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia (en), List of French loanwords in Persian",
+          "url": "https://en.wikipedia.org/wiki/List_of_French_loanwords_in_Persian"
+        }
+      ]
+    },
+    {
+      "id": "chiffres-persans",
+      "titleFr": "Trois chiffres bien à eux",
+      "textFr": "Les chiffres persans ressemblent à ceux de l'arabe, sauf trois : ۴ ۵ ۶ (4, 5 et 6) s'écrivent autrement. Ils ont même leurs propres codes en informatique.",
+      "vocabIds": [
+        "chahar",
+        "panj",
+        "shesh"
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia (en), Eastern Arabic numerals",
+          "url": "https://en.wikipedia.org/wiki/Eastern_Arabic_numerals"
+        }
+      ]
+    },
+    {
+      "id": "quatre-lettres-persanes",
+      "titleFr": "Quatre lettres inventées pour le persan",
+      "textFr": "L'arabe n'a pas les sons « p », « tch », « j » (de « jour ») et « g ». Pour les écrire, le persan a ajouté quatre lettres à l'alphabet arabe, en ajoutant des points ou un trait : پ چ ژ گ.",
+      "letterIds": [
+        "pe",
+        "che",
+        "zhe",
+        "gaf"
+      ],
+      "sources": [
+        {
+          "label": "Wikipédia, Alphabet perso-arabe (section « Ajouts persans »)",
+          "url": "https://fr.wikipedia.org/wiki/Alphabet_perso-arabe"
+        }
+      ]
+    },
+    {
+      "id": "zhe-et-le-francais",
+      "titleFr": "Le ژ et le français",
+      "textFr": "Beaucoup de mots persans avec un ژ viennent du français : ژاکت (jâket, jaquette), ژامبون (jâmbon, jambon), ژله (jelé, gelée).",
+      "letterIds": [
+        "zhe"
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia (en), List of French loanwords in Persian",
+          "url": "https://en.wikipedia.org/wiki/List_of_French_loanwords_in_Persian"
+        }
+      ]
+    },
+    {
+      "id": "avant-alphabet-arabe",
+      "titleFr": "Avant l'alphabet arabe",
+      "textFr": "Le persan n'a pas toujours utilisé cet alphabet. Il a été adopté à partir du VIIIᵉ siècle, après la conquête arabe ; auparavant, le persan s'écrivait avec des écritures dites pehlevies.",
+      "letterIds": [
+        "alef"
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia (en), Persian alphabet",
+          "url": "https://en.wikipedia.org/wiki/Persian_alphabet"
+        }
+      ]
+    },
+    {
+      "id": "norouz",
+      "titleFr": "Norouz, le « nouveau jour »",
+      "textFr": "نوروز (norouz) veut dire « nouveau jour » : c'est le Nouvel An persan, fêté au printemps. Il est inscrit au patrimoine culturel immatériel de l'UNESCO, porté par treize pays, dont l'Iran, l'Afghanistan et le Tadjikistan.",
+      "sources": [
+        {
+          "label": "UNESCO, patrimoine culturel immatériel : Nowruz",
+          "url": "https://ich.unesco.org/fr/RL/nowruz-02097"
+        }
+      ]
+    },
+    {
+      "id": "pyjama",
+      "titleFr": "Le pyjama, un « vêtement de jambe »",
+      "textFr": "« Pyjama » vient du persan, de pâ (« pied, jambe ») et jâmé (« vêtement »). Le mot a voyagé par l'Inde, puis par l'anglais, avant d'arriver en français.",
+      "sources": [
+        {
+          "label": "CNRTL, étymologie de « pyjama »",
+          "url": "https://www.cnrtl.fr/etymologie/pyjama"
+        }
+      ]
+    },
+    {
+      "id": "paradis",
+      "titleFr": "Le paradis, un jardin perse",
+      "textFr": "« Paradis » vient du grec paradeisos, lui-même emprunté à l'iranien. Le mot désignait les grands parcs clos des rois et des nobles perses.",
+      "sources": [
+        {
+          "label": "CNRTL, étymologie de « paradis »",
+          "url": "https://www.cnrtl.fr/etymologie/paradis"
+        }
+      ]
+    },
+    {
+      "id": "jasmin",
+      "titleFr": "Le jasmin",
+      "textFr": "« Jasmin » vient de l'arabe yâsamin, lui-même emprunté au persan یاسمن (yâsaman).",
+      "sources": [
+        {
+          "label": "CNRTL, étymologie de « jasmin »",
+          "url": "https://www.cnrtl.fr/etymologie/jasmin"
+        }
+      ]
+    },
+    {
+      "id": "echecs",
+      "titleFr": "Échec au roi",
+      "textFr": "Le mot « échecs » vient du persan شاه (châh), « le roi » : tout le jeu tourne autour de lui.",
+      "sources": [
+        {
+          "label": "Wikipédia, Échecs (section « Étymologie »)",
+          "url": "https://fr.wikipedia.org/wiki/%C3%89checs"
+        }
+      ]
+    },
+    {
+      "id": "pere-mere-frere",
+      "titleFr": "Père, mère, frère… et pedar, mâdar, barâdar",
+      "textFr": "پدر (pedar), مادر (mâdar) et برادر (barâdar) ressemblent à père, mère et frère : ce n'est pas un hasard. Ces mots sont apparentés, tout comme le latin pater, mater, frater et l'anglais father, mother, brother : ils remontent à une même langue ancienne, l'indo-européen.",
+      "vocabIds": [
+        "pedar",
+        "madar",
+        "baradar"
+      ],
+      "sources": [
+        {
+          "label": "Wikipedia (en), Indo-European vocabulary (section « Kinship »)",
+          "url": "https://en.wikipedia.org/wiki/Indo-European_vocabulary"
+        }
+      ]
+    },
+    {
+      "id": "orange",
+      "titleFr": "L'orange, un fruit au nom persan",
+      "textFr": "Le mot français « orange » vient du persan narang, passé par l'arabe. Le o du début viendrait de l'influence du nom de la ville d'Orange.",
+      "vocabIds": [
+        "mive"
+      ],
+      "sources": [
+        {
+          "label": "CNRTL, étymologie de « orange »",
+          "url": "https://www.cnrtl.fr/etymologie/orange"
+        }
+      ]
+    }
+  ]
+}

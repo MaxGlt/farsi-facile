@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "a1-02-chiffres",
+  "level": "A1",
+  "order": 2,
+  "title": { "fr": "Les chiffres de 1 à 10", "fa": "عددها" },
+  "descriptionFr": "Compter de 1 à 10 et reconnaître les chiffres persans, de ۱ à ۱۰.",
+  "estimatedMinutes": 10,
+  "prerequisites": ["a1-01-salutations"],
+  "objectivesFr": [
+    "Compter de 1 à 10",
+    "Lire les chiffres persans (۱ à ۱۰)",
+    "Ne pas confondre نه (noh, neuf) et نه (na, non)"
+  ],
+  "vocabulary": [
+    { "id": "yek", "fa": "یک", "faVowelled": "یِک", "translit": "yek", "romanization": "yek", "fr": "un (۱)", "audio": "audio/lessons/a1-02/yek.mp3" },
+    { "id": "do", "fa": "دو", "faVowelled": "دو", "translit": "do", "romanization": "do", "fr": "deux (۲)", "audio": "audio/lessons/a1-02/do.mp3" },
+    { "id": "se", "fa": "سه", "faVowelled": "سه", "translit": "se", "romanization": "se", "fr": "trois (۳)", "audio": "audio/lessons/a1-02/se.mp3", "noteFr": "Le ه final se prononce « e »." },
+    { "id": "chahar", "fa": "چهار", "faVowelled": "چَهار", "tts": "چَهار", "translit": "tchahâr", "romanization": "čahār", "fr": "quatre (۴)", "audio": "audio/lessons/a1-02/chahar.mp3", "noteFr": "À l'oral, on entend souvent « tchâr »." },
+    { "id": "panj", "fa": "پنج", "faVowelled": "پَنج", "translit": "pandj", "romanization": "panǰ", "fr": "cinq (۵)", "audio": "audio/lessons/a1-02/panj.mp3" },
+    { "id": "shesh", "fa": "شش", "faVowelled": "شِش", "translit": "chech", "romanization": "šeš", "fr": "six (۶)", "audio": "audio/lessons/a1-02/shesh.mp3" },
+    { "id": "haft", "fa": "هفت", "faVowelled": "هَفت", "translit": "haft", "romanization": "haft", "fr": "sept (۷)", "audio": "audio/lessons/a1-02/haft.mp3" },
+    { "id": "hasht", "fa": "هشت", "faVowelled": "هَشت", "translit": "hacht", "romanization": "hašt", "fr": "huit (۸)", "audio": "audio/lessons/a1-02/hasht.mp3" },
+    { "id": "noh", "fa": "نه", "faVowelled": "نُه", "tts": "نُه", "translit": "noh", "romanization": "noh", "fr": "neuf (۹)", "audio": "audio/lessons/a1-02/noh.mp3", "noteFr": "Sans voyelles, s'écrit comme نه (na, « non ») : seul le contexte permet de les distinguer." },
+    { "id": "dah", "fa": "ده", "faVowelled": "دَه", "translit": "dah", "romanization": "dah", "fr": "dix (۱۰)", "audio": "audio/lessons/a1-02/dah.mp3" }
+  ],
+  "exercises": [
+    { "id": "a1-02-ex1", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Comment dit-on « trois » ?", "options": ["do", "se", "dah"], "answer": "se" },
+    { "id": "a1-02-ex2", "type": "match", "promptFr": "Associe chaque nombre à sa traduction.", "pairs": [
+      { "vocabId": "yek", "with": "fr" },
+      { "vocabId": "panj", "with": "fr" },
+      { "vocabId": "haft", "with": "fr" },
+      { "vocabId": "dah", "with": "fr" }
+    ] },
+    { "id": "a1-02-ex3", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Quel est ce nombre ?", "options": ["shesh", "hasht", "chahar"], "answer": "hasht" },
+    { "id": "a1-02-ex4", "type": "typing", "promptFr": "Écris « deux » en persan.", "answer": "دو" },
+    { "id": "a1-02-ex5", "type": "listening", "mode": "choose", "vocabId": "noh", "options": ["noh", "dah", "do"] },
+    { "id": "a1-02-ex6", "type": "listening", "mode": "transcribe", "vocabId": "panj" }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "$schema": "../../schemas/lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "a1-01-salutations",
+  "level": "A1",
+  "order": 1,
+  "title": { "fr": "Salutations", "fa": "سلام و احوال‌پرسی" },
+  "descriptionFr": "Dire bonjour, au revoir, demander des nouvelles, remercier et répondre à un merci, selon la situation.",
+  "estimatedMinutes": 12,
+  "prerequisites": [],
+  "objectivesFr": [
+    "Saluer quelqu'un à tout moment de la journée",
+    "Demander « comment ça va ? » et y répondre",
+    "Distinguer le registre poli (شما) du registre familier",
+    "Remercier selon la situation et répondre à un merci"
+  ],
+  "vocabulary": [
+    {
+      "id": "salam", "fa": "سلام", "faVowelled": "سَلام",
+      "translit": "salâm", "romanization": "salām", "fr": "Bonjour / Salut",
+      "register": "neutre", "audio": "audio/lessons/a1-01/salam.mp3",
+      "usageFr": "À tout moment de la journée, avec tout le monde : en entrant dans un magasin, en décrochant le téléphone, en croisant un voisin."
+    },
+    {
+      "id": "khodahafez", "fa": "خداحافظ", "faVowelled": "خُداحافِظ",
+      "translit": "khodâhâfez", "romanization": "xodāhāfez", "fr": "Au revoir",
+      "register": "neutre", "audio": "audio/lessons/a1-01/khodahafez.mp3",
+      "usageFr": "En partant, avec tout le monde. Entre amis, on entend aussi « بای » (bây, de l'anglais « bye »).",
+      "noteFr": "Littéralement « que Dieu (te) garde »."
+    },
+    {
+      "id": "sobh-bekheyr", "fa": "صبح بخیر", "faVowelled": "صُبْح بِخِیر",
+      "translit": "sobh bekheyr", "romanization": "sobh bexeyr", "fr": "Bonjour (le matin)",
+      "register": "neutre", "audio": "audio/lessons/a1-01/sobh-bekheyr.mp3",
+      "image": "images/vocab/lever-soleil.svg",
+      "usageFr": "Le matin seulement, en général jusqu'à midi. Plus chaleureux qu'un simple سلام."
+    },
+    {
+      "id": "hal-e-shoma-chetor-ast", "fa": "حال شما چطور است؟", "faVowelled": "حالِ شُما چِطور اَست؟", "tts": "حالِ شما چطور است؟",
+      "translit": "hâl-e chomâ tchetor ast ?", "romanization": "hāl-e šomā četor ast?", "fr": "Comment allez-vous ?",
+      "register": "formel", "audio": "audio/lessons/a1-01/hal-e-shoma.mp3",
+      "usageFr": "Avec une personne que l'on vouvoie : un inconnu, une personne âgée, un professeur, un client.",
+      "noteFr": "Le « -e » qui relie deux mots (l'ezâfe) se prononce mais ne s'écrit pas."
+    },
+    {
+      "id": "halet-chetore", "fa": "حالت چطوره؟", "faVowelled": "حالِت چِطورِه؟", "tts": "حالِت چطوره؟",
+      "translit": "hâlet tchetore ?", "romanization": "hālet četore?", "fr": "Comment vas-tu ?",
+      "register": "familier", "audio": "audio/lessons/a1-01/halet-chetore.mp3",
+      "usageFr": "Avec un ami, un membre de la famille, un enfant : quelqu'un que l'on tutoie.",
+      "noteFr": "Forme orale : on l'entend partout, mais on l'écrit surtout dans les messages entre amis."
+    },
+    {
+      "id": "khubam-mamnun", "fa": "خوبم، ممنون", "faVowelled": "خوبَم، مَمنون",
+      "translit": "khoubam, mamnoun", "romanization": "xubam, mamnun", "fr": "Je vais bien, merci",
+      "register": "neutre", "audio": "audio/lessons/a1-01/khubam-mamnun.mp3",
+      "usageFr": "La réponse habituelle à « comment vas-tu ? », dans presque toutes les situations.",
+      "noteFr": "La virgule persane « ، » est retournée par rapport à la nôtre."
+    },
+    {
+      "id": "mersi", "fa": "مرسی", "faVowelled": "مِرسی",
+      "translit": "mersi", "romanization": "mersi", "fr": "Merci",
+      "register": "familier", "audio": "audio/lessons/a1-01/mersi.mp3",
+      "usageFr": "Entre amis, en famille, au café. Très courant à l'oral, surtout à Téhéran ; à éviter dans une lettre officielle.",
+      "noteFr": "Emprunté au français !"
+    },
+    {
+      "id": "mamnun", "fa": "ممنون", "faVowelled": "مَمنون",
+      "translit": "mamnoun", "romanization": "mamnun", "fr": "Merci",
+      "register": "neutre", "audio": "audio/lessons/a1-01/mamnun.mp3",
+      "usageFr": "Partout au quotidien : au magasin, au travail, avec un voisin ou un chauffeur de taxi.",
+      "noteFr": "Mot d'origine arabe (« obligé, reconnaissant »). Le turc l'a aussi emprunté, sous la forme « memnun », mais avec le sens de « content »."
+    },
+    {
+      "id": "motashakkeram", "fa": "متشکرم", "faVowelled": "مُتَشَکِّرَم", "tts": "مُتَشَککِرَم",
+      "translit": "motachakkeram", "romanization": "motašakkeram", "fr": "Je vous remercie",
+      "register": "formel", "audio": "audio/lessons/a1-01/motashakkeram.mp3",
+      "usageFr": "Pour être poli : avec un inconnu, une personne âgée, au guichet, avec un médecin.",
+      "noteFr": "Le petit signe « ـّ » (tashdid) au-dessus du ک indique une consonne doublée : « kk »."
+    },
+    {
+      "id": "sepasgozaram", "fa": "سپاسگزارم", "faVowelled": "سِپاسگُزارَم",
+      "translit": "sepâsgozâram", "romanization": "sepāsgozāram", "fr": "Je vous suis reconnaissant(e)",
+      "register": "soutenu", "audio": "audio/lessons/a1-01/sepasgozaram.mp3",
+      "usageFr": "À l'écrit (lettre, e-mail officiel) ou dans un discours. Rare à l'oral au quotidien.",
+      "noteFr": "Construit sur سپاس (sepâs, « remerciement »), un mot d'origine persane."
+    },
+    {
+      "id": "khahesh-mikonam", "fa": "خواهش می\u200cکنم", "faVowelled": "خواهِش می\u200cکُنَم",
+      "translit": "khâhech mikonam", "romanization": "xāheš mikonam", "fr": "Je t'en prie / De rien",
+      "register": "neutre", "audio": "audio/lessons/a1-01/khahesh-mikonam.mp3",
+      "usageFr": "La réponse à un merci, quel qu'il soit. Elle sert aussi à demander poliment : « s'il te plaît ».",
+      "noteFr": "Dans خوا, le و ne se prononce pas : on dit « khâ ». Entre می et کنم, un demi-espace (ZWNJ)."
+    },
+    {
+      "id": "esm-e-man-maryam-ast", "fa": "اسم من مریم است.", "faVowelled": "اِسمِ مَن مَریَم اَست.", "tts": "اسمِ من مریم است.",
+      "translit": "esm-e man Maryam ast.", "romanization": "esm-e man Maryam ast.", "fr": "Je m'appelle Maryam.",
+      "register": "neutre", "audio": "audio/lessons/a1-01/esm-e-man.mp3",
+      "noteFr": "Mot à mot : « nom-de moi Maryam est ». Le verbe se place à la fin de la phrase."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a1-01-ex1", "type": "mcq", "direction": "fr-to-fa",
+      "promptFr": "Comment dit-on « Au revoir » ?",
+      "options": ["salam", "khodahafez", "mersi"], "answer": "khodahafez"
+    },
+    {
+      "id": "a1-01-ex2", "type": "match",
+      "promptFr": "Associe chaque expression à sa traduction.",
+      "pairs": [
+        { "vocabId": "salam", "with": "fr" },
+        { "vocabId": "sobh-bekheyr", "with": "image" },
+        { "vocabId": "mersi", "with": "fr" },
+        { "vocabId": "halet-chetore", "with": "fr" }
+      ]
+    },
+    {
+      "id": "a1-01-ex3", "type": "mcq", "direction": "fa-to-fr",
+      "promptFr": "Que veut dire cette phrase ?",
+      "options": ["hal-e-shoma-chetor-ast", "khubam-mamnun", "esm-e-man-maryam-ast"], "answer": "khubam-mamnun"
+    },
+    {
+      "id": "a1-01-ex7", "type": "mcq", "direction": "fr-to-fa",
+      "promptFr": "Ton ami te dit « مرسی ». Que lui réponds-tu ?",
+      "options": ["khahesh-mikonam", "mersi", "khodahafez"], "answer": "khahesh-mikonam"
+    },
+    {
+      "id": "a1-01-ex8", "type": "mcq", "direction": "fr-to-fa",
+      "promptFr": "Une dame âgée t'indique ton chemin. Comment la remercies-tu poliment ?",
+      "options": ["motashakkeram", "khahesh-mikonam", "salam"], "answer": "motashakkeram"
+    },
+    {
+      "id": "a1-01-ex4", "type": "typing",
+      "promptFr": "Écris « bonjour » en persan.",
+      "answer": "سلام"
+    },
+    {
+      "id": "a1-01-ex5", "type": "listening", "mode": "choose", "vocabId": "khodahafez",
+      "options": ["salam", "khodahafez", "mersi"]
+    },
+    {
+      "id": "a1-01-ex6", "type": "listening", "mode": "transcribe", "vocabId": "khubam-mamnun",
+      "acceptedAnswers": ["خوبم ممنون"]
+    }
+  ]
+}

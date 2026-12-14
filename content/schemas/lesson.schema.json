@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "A1",
+        "A2",
+        "B1"
+      ]
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "title": {
+      "type": "object",
+      "properties": {
+        "fr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fa": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "fr",
+        "fa"
+      ]
+    },
+    "descriptionFr": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estimatedMinutes": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+    },
+    "objectivesFr": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "vocabulary": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fa": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Orthographe persane usuelle, sans voyelles courtes"
+          },
+          "faVowelled": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Même texte avec les harakat (ـَ ـِ ـُ ـْ) pour les débutants"
+          },
+          "translit": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Translittération francisée (â, ch, kh, tch, dj…)"
+          },
+          "romanization": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Romanisation standard (ā, š, x, č, ǰ…)"
+          },
+          "fr": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Traduction française"
+          },
+          "audio": {
+            "type": "string",
+            "pattern": "^(audio|images)\\/[\\w\\-/.]+$"
+          },
+          "tts": {
+            "description": "Texte lu par la synthèse vocale (scripts/generate-audio.py) quand elle lit mal `fa` : on ajoute juste la voyelle utile, ex. نُه pour « noh » (sinon lu « na »)",
+            "type": "string",
+            "minLength": 1
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Clé de la carte de révision : unique dans TOUT le site, ne jamais renommer"
+          },
+          "register": {
+            "type": "string",
+            "enum": [
+              "familier",
+              "neutre",
+              "formel",
+              "soutenu"
+            ]
+          },
+          "usageFr": {
+            "description": "« Quand l'utiliser ? » : une situation concrète (avec qui, où). Ex. « Avec un inconnu ou une personne âgée. »",
+            "type": "string"
+          },
+          "image": {
+            "type": "string",
+            "pattern": "^(audio|images)\\/[\\w\\-/.]+$"
+          },
+          "noteFr": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fa",
+          "faVowelled",
+          "translit",
+          "romanization",
+          "fr",
+          "id"
+        ]
+      }
+    },
+    "exercises": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "type": {
+                "type": "string",
+                "const": "mcq"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "fa-to-fr",
+                  "fr-to-fa"
+                ]
+              },
+              "promptFr": {
+                "type": "string",
+                "minLength": 1
+              },
+              "options": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "description": "ids de vocabulaire de la leçon"
+              },
+              "answer": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "direction",
+              "promptFr",
+              "options",
+              "answer"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "type": {
+                "type": "string",
+                "const": "match"
+              },
+              "promptFr": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pairs": {
+                "minItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "vocabId": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                    },
+                    "with": {
+                      "type": "string",
+                      "enum": [
+                        "fr",
+                        "image"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "vocabId",
+                    "with"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "promptFr",
+              "pairs"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "type": {
+                "type": "string",
+                "const": "typing"
+              },
+              "promptFr": {
+                "type": "string",
+                "minLength": 1
+              },
+              "answer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "acceptedAnswers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "promptFr",
+              "answer"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "type": {
+                "type": "string",
+                "const": "listening"
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "choose",
+                  "transcribe"
+                ]
+              },
+              "vocabId": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "options": {
+                "description": "Obligatoire en mode « choose »",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                }
+              },
+              "acceptedAnswers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "mode",
+              "vocabId"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "level",
+    "order",
+    "title",
+    "descriptionFr",
+    "estimatedMinutes",
+    "prerequisites",
+    "objectivesFr",
+    "vocabulary",
+    "exercises"
+  ]
+}

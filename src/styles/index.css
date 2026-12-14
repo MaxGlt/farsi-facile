@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/*
+ * Thème. Les couleurs « brand » (turquoise des carreaux persans) respectent
+ * un contraste ≥ 4.5:1 sur fond clair (WCAG AA) pour les textes et boutons.
+ */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Vazirmatn : police libre (OFL) conçue pour le persan, embarquée via @fontsource
+     (pas d'appel à Google Fonts → respect de la vie privée et fonctionnement hors ligne). */
+  --font-fa: "Vazirmatn Variable", "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+}
+
+/*
+ * Texte persan : à appliquer avec lang="fa" dir="rtl".
+ * - line-height généreux : les voyelles (harakat) dépassent au-dessus et en dessous ;
+ * - pas de letter-spacing : il casserait les liaisons entre lettres ;
+ * - font-feature-settings : ligatures contextuelles obligatoires.
+ */
+.fa {
+  font-family: var(--font-fa);
+  line-height: 2;
+  letter-spacing: 0 !important;
+  font-feature-settings: "calt" 1, "liga" 1;
+  unicode-bidi: isolate;
+}
+
+/* Focus clavier toujours visible (WCAG 2.4.7). */
+:focus-visible {
+  outline: 3px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "$schema": "../../schemas/lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "a1-06-nourriture",
+  "level": "A1",
+  "order": 6,
+  "title": {
+    "fr": "La nourriture",
+    "fa": "غذا"
+  },
+  "descriptionFr": "Nommer quelques aliments, commander un thé et complimenter un plat.",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "a1-05-famille"
+  ],
+  "objectivesFr": [
+    "Nommer des aliments et boissons de base",
+    "Commander poliment au café",
+    "Complimenter un plat et répondre à un remerciement à table"
+  ],
+  "vocabulary": [
+    {
+      "id": "nan",
+      "fa": "نان",
+      "faVowelled": "نان",
+      "translit": "nân",
+      "romanization": "nān",
+      "fr": "pain",
+      "audio": "audio/lessons/a1-06/nan.mp3"
+    },
+    {
+      "id": "ab",
+      "fa": "آب",
+      "faVowelled": "آب",
+      "translit": "âb",
+      "romanization": "āb",
+      "fr": "eau",
+      "audio": "audio/lessons/a1-06/ab.mp3",
+      "noteFr": "C'est de lui que vient آبی, « bleu » (leçon Les couleurs)."
+    },
+    {
+      "id": "chay",
+      "fa": "چای",
+      "faVowelled": "چای",
+      "translit": "tchây",
+      "romanization": "čāy",
+      "fr": "thé",
+      "audio": "audio/lessons/a1-06/chay.mp3"
+    },
+    {
+      "id": "berenj",
+      "fa": "برنج",
+      "faVowelled": "بِرِنج",
+      "translit": "berendj",
+      "romanization": "berenj",
+      "fr": "riz",
+      "audio": "audio/lessons/a1-06/berenj.mp3"
+    },
+    {
+      "id": "gusht",
+      "fa": "گوشت",
+      "faVowelled": "گوشت",
+      "translit": "goucht",
+      "romanization": "gušt",
+      "fr": "viande",
+      "audio": "audio/lessons/a1-06/gusht.mp3"
+    },
+    {
+      "id": "mive",
+      "fa": "میوه",
+      "faVowelled": "میوِه",
+      "translit": "mivé",
+      "romanization": "mive",
+      "fr": "fruit",
+      "audio": "audio/lessons/a1-06/mive.mp3"
+    },
+    {
+      "id": "yek-chay-lotfan",
+      "fa": "یک چای، لطفاً.",
+      "faVowelled": "یِک چای، لُطفاً.",
+      "translit": "yek tchây, lotfan.",
+      "romanization": "yek čāy, lotfan.",
+      "fr": "Un thé, s'il vous plaît.",
+      "register": "neutre",
+      "audio": "audio/lessons/a1-06/yek-chay-lotfan.mp3",
+      "usageFr": "Pour commander au café ou au restaurant.",
+      "noteFr": "لطفاً vient de لطف, « gentillesse », vu dans l'alphabet avec la lettre ف."
+    },
+    {
+      "id": "kheyli-khoshmaze-ast",
+      "fa": "خیلی خوشمزه است.",
+      "faVowelled": "خِیلی خوشمَزه اَست.",
+      "translit": "kheyli khochmazé ast.",
+      "romanization": "xeyli xošmaze ast.",
+      "fr": "C'est très bon.",
+      "register": "neutre",
+      "audio": "audio/lessons/a1-06/kheyli-khoshmaze-ast.mp3",
+      "usageFr": "Pour complimenter un plat, au restaurant ou chez quelqu'un.",
+      "noteFr": "خوشمزه, mot à mot : « qui a bon goût »."
+    },
+    {
+      "id": "nush-e-jan",
+      "fa": "نوش جان",
+      "faVowelled": "نوشِ جان",
+      "tts": "نوشِ جان",
+      "translit": "nouch-e djân",
+      "romanization": "nuš-e jān",
+      "fr": "Bon appétit / Avec plaisir",
+      "register": "neutre",
+      "audio": "audio/lessons/a1-06/nush-e-jan.mp3",
+      "usageFr": "À quelqu'un qui mange, ou en réponse quand on te remercie pour un repas.",
+      "noteFr": "جان veut dire « âme, vie » : c'est un souhait que le repas fasse du bien."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a1-06-ex1",
+      "type": "match",
+      "promptFr": "Associe chaque mot à sa traduction.",
+      "pairs": [
+        {
+          "vocabId": "nan",
+          "with": "fr"
+        },
+        {
+          "vocabId": "ab",
+          "with": "fr"
+        },
+        {
+          "vocabId": "chay",
+          "with": "fr"
+        },
+        {
+          "vocabId": "berenj",
+          "with": "fr"
+        }
+      ]
+    },
+    {
+      "id": "a1-06-ex2",
+      "type": "mcq",
+      "direction": "fr-to-fa",
+      "promptFr": "Au café, tu veux commander un thé. Que dis-tu ?",
+      "options": [
+        "yek-chay-lotfan",
+        "nush-e-jan",
+        "kheyli-khoshmaze-ast"
+      ],
+      "answer": "yek-chay-lotfan"
+    },
+    {
+      "id": "a1-06-ex3",
+      "type": "mcq",
+      "direction": "fr-to-fa",
+      "promptFr": "Chez des amis, tu goûtes le plat : il est délicieux. Que dis-tu ?",
+      "options": [
+        "kheyli-khoshmaze-ast",
+        "yek-chay-lotfan",
+        "nush-e-jan"
+      ],
+      "answer": "kheyli-khoshmaze-ast"
+    },
+    {
+      "id": "a1-06-ex4",
+      "type": "mcq",
+      "direction": "fa-to-fr",
+      "promptFr": "Que veut dire ce mot ?",
+      "options": [
+        "gusht",
+        "mive",
+        "nan"
+      ],
+      "answer": "gusht"
+    },
+    {
+      "id": "a1-06-ex5",
+      "type": "typing",
+      "promptFr": "Écris « eau » en persan.",
+      "answer": "آب"
+    },
+    {
+      "id": "a1-06-ex6",
+      "type": "listening",
+      "mode": "choose",
+      "vocabId": "chay",
+      "options": [
+        "chay",
+        "ab",
+        "nan"
+      ]
+    }
+  ]
+}

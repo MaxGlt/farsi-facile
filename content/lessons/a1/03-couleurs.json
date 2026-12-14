@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "a1-03-couleurs",
+  "level": "A1",
+  "order": 3,
+  "title": { "fr": "Les couleurs", "fa": "رنگ‌ها" },
+  "descriptionFr": "Nommer les couleurs de base.",
+  "estimatedMinutes": 8,
+  "prerequisites": ["a1-02-chiffres"],
+  "objectivesFr": [
+    "Nommer six couleurs de base",
+    "Demander « de quelle couleur ? »"
+  ],
+  "vocabulary": [
+    { "id": "rang", "fa": "رنگ", "faVowelled": "رَنگ", "translit": "rang", "romanization": "rang", "fr": "couleur", "audio": "audio/lessons/a1-03/rang.mp3" },
+    { "id": "ghermez", "fa": "قرمز", "faVowelled": "قِرمِز", "translit": "ghermez", "romanization": "qermez", "fr": "rouge", "audio": "audio/lessons/a1-03/ghermez.mp3", "image": "images/vocab/rouge.svg" },
+    { "id": "abi", "fa": "آبی", "faVowelled": "آبی", "translit": "âbi", "romanization": "ābi", "fr": "bleu", "audio": "audio/lessons/a1-03/abi.mp3", "image": "images/vocab/bleu.svg", "noteFr": "Vient de آب (âb, eau) : « couleur de l'eau »." },
+    { "id": "sabz", "fa": "سبز", "faVowelled": "سَبْز", "translit": "sabz", "romanization": "sabz", "fr": "vert", "audio": "audio/lessons/a1-03/sabz.mp3", "image": "images/vocab/vert.svg" },
+    { "id": "zard", "fa": "زرد", "faVowelled": "زَرد", "translit": "zard", "romanization": "zard", "fr": "jaune", "audio": "audio/lessons/a1-03/zard.mp3", "image": "images/vocab/jaune.svg" },
+    { "id": "sefid", "fa": "سفید", "faVowelled": "سِفید", "translit": "sefid", "romanization": "sefid", "fr": "blanc", "audio": "audio/lessons/a1-03/sefid.mp3", "image": "images/vocab/blanc.svg" },
+    { "id": "siah", "fa": "سیاه", "faVowelled": "سیاه", "translit": "siyâh", "romanization": "siyāh", "fr": "noir", "audio": "audio/lessons/a1-03/siah.mp3", "image": "images/vocab/noir.svg" },
+    { "id": "che-rangi-ast", "fa": "چه رنگی است؟", "faVowelled": "چه رَنگی اَست؟", "translit": "tche rangi ast ?", "romanization": "če rangi ast?", "fr": "De quelle couleur est-ce ?", "register": "neutre", "audio": "audio/lessons/a1-03/che-rangi.mp3", "noteFr": "À l'oral : « tche rangie ? » (چه رنگیه؟)." }
+  ],
+  "exercises": [
+    { "id": "a1-03-ex1", "type": "match", "promptFr": "Associe chaque couleur à son nom.", "pairs": [
+      { "vocabId": "ghermez", "with": "image" },
+      { "vocabId": "abi", "with": "image" },
+      { "vocabId": "zard", "with": "image" },
+      { "vocabId": "siah", "with": "image" }
+    ] },
+    { "id": "a1-03-ex2", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Comment dit-on « vert » ?", "options": ["sabz", "sefid", "zard"], "answer": "sabz" },
+    { "id": "a1-03-ex3", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Que veut dire cette phrase ?", "options": ["che-rangi-ast", "rang", "abi"], "answer": "che-rangi-ast" },
+    { "id": "a1-03-ex4", "type": "typing", "promptFr": "Écris « vert » en persan.", "answer": "سبز" },
+    { "id": "a1-03-ex5", "type": "listening", "mode": "choose", "vocabId": "sefid", "options": ["sefid", "siah", "sabz"] }
+  ]
+}

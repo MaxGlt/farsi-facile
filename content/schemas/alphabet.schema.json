@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "letters": {
+      "minItems": 32,
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "char": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1,
+            "description": "Forme isolée : un seul caractère Unicode"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "fa": {
+                "type": "string",
+                "minLength": 1
+              },
+              "translit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "romanization": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "fa",
+              "translit",
+              "romanization"
+            ]
+          },
+          "sound": {
+            "type": "object",
+            "properties": {
+              "ipa": {
+                "type": "string",
+                "minLength": 1
+              },
+              "descriptionFr": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ipa",
+              "descriptionFr"
+            ]
+          },
+          "forms": {
+            "type": "object",
+            "properties": {
+              "isolated": {
+                "type": "string",
+                "minLength": 1
+              },
+              "initial": {
+                "type": "string",
+                "minLength": 1
+              },
+              "medial": {
+                "type": "string",
+                "minLength": 1
+              },
+              "final": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "isolated",
+              "initial",
+              "medial",
+              "final"
+            ],
+            "description": "Écrire les formes liées avec le tatweel « ـ » (U+0640)"
+          },
+          "connectsToNext": {
+            "type": "boolean",
+            "description": "false pour les 7 lettres qui ne se lient jamais à gauche : ا د ذ ر ز ژ و"
+          },
+          "audio": {
+            "type": "string",
+            "pattern": "^(audio|images)\\/[\\w\\-/.]+$"
+          },
+          "examples": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fa": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Orthographe persane usuelle, sans voyelles courtes"
+                },
+                "faVowelled": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Même texte avec les harakat (ـَ ـِ ـُ ـْ) pour les débutants"
+                },
+                "translit": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Translittération francisée (â, ch, kh, tch, dj…)"
+                },
+                "romanization": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Romanisation standard (ā, š, x, č, ǰ…)"
+                },
+                "fr": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Traduction française"
+                },
+                "audio": {
+                  "type": "string",
+                  "pattern": "^(audio|images)\\/[\\w\\-/.]+$"
+                },
+                "tts": {
+                  "description": "Texte lu par la synthèse vocale (scripts/generate-audio.py) quand elle lit mal `fa` : on ajoute juste la voyelle utile, ex. نُه pour « noh » (sinon lu « na »)",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "form": {
+                  "type": "string",
+                  "enum": [
+                    "isolated",
+                    "initial",
+                    "medial",
+                    "final"
+                  ]
+                }
+              },
+              "required": [
+                "fa",
+                "faVowelled",
+                "translit",
+                "romanization",
+                "fr",
+                "form"
+              ]
+            }
+          },
+          "similarLetters": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          },
+          "tipFr": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "order",
+          "char",
+          "name",
+          "sound",
+          "forms",
+          "connectsToNext",
+          "examples"
+        ]
+      }
+    }
+  },
+  "required": [
+    "letters"
+  ]
+}

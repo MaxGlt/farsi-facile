@@ -1,0 +1,187 @@
+{
+  "$schema": "../../schemas/lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "a1-05-famille",
+  "level": "A1",
+  "order": 5,
+  "title": {
+    "fr": "La famille",
+    "fa": "خانواده"
+  },
+  "descriptionFr": "Nommer les membres de sa famille et dire combien de frères et sœurs on a.",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "a1-04-se-presenter"
+  ],
+  "objectivesFr": [
+    "Nommer les membres proches de la famille",
+    "Présenter quelqu'un : « c'est mon père »",
+    "Dire combien de frères et sœurs on a"
+  ],
+  "vocabulary": [
+    {
+      "id": "khanevade",
+      "fa": "خانواده",
+      "faVowelled": "خانِوادِه",
+      "translit": "khânevâdé",
+      "romanization": "xānevāde",
+      "fr": "la famille",
+      "audio": "audio/lessons/a1-05/khanevade.mp3"
+    },
+    {
+      "id": "pedar",
+      "fa": "پدر",
+      "faVowelled": "پِدَر",
+      "translit": "pedar",
+      "romanization": "pedar",
+      "fr": "père",
+      "audio": "audio/lessons/a1-05/pedar.mp3",
+      "noteFr": "En famille, on dit plutôt بابا (bâbâ), « papa »."
+    },
+    {
+      "id": "madar",
+      "fa": "مادر",
+      "faVowelled": "مادَر",
+      "translit": "mâdar",
+      "romanization": "mādar",
+      "fr": "mère",
+      "audio": "audio/lessons/a1-05/madar.mp3",
+      "noteFr": "En famille : مامان (mâmân), « maman »."
+    },
+    {
+      "id": "baradar",
+      "fa": "برادر",
+      "faVowelled": "بَرادَر",
+      "translit": "barâdar",
+      "romanization": "barādar",
+      "fr": "frère",
+      "audio": "audio/lessons/a1-05/baradar.mp3"
+    },
+    {
+      "id": "khahar",
+      "fa": "خواهر",
+      "faVowelled": "خواهَر",
+      "translit": "khâhar",
+      "romanization": "xāhar",
+      "fr": "sœur",
+      "audio": "audio/lessons/a1-05/khahar.mp3",
+      "noteFr": "Comme dans خواهش, le و ne se prononce pas : on dit « khâhar »."
+    },
+    {
+      "id": "pesar",
+      "fa": "پسر",
+      "faVowelled": "پِسَر",
+      "translit": "pesar",
+      "romanization": "pesar",
+      "fr": "fils / garçon",
+      "audio": "audio/lessons/a1-05/pesar.mp3",
+      "noteFr": "Un seul mot pour « fils » et « garçon »."
+    },
+    {
+      "id": "dokhtar",
+      "fa": "دختر",
+      "faVowelled": "دُختَر",
+      "translit": "dokhtar",
+      "romanization": "doxtar",
+      "fr": "fille",
+      "audio": "audio/lessons/a1-05/dokhtar.mp3",
+      "noteFr": "Comme en français, il veut dire à la fois « enfant de sexe féminin » et « jeune fille »."
+    },
+    {
+      "id": "in-pedar-e-man-ast",
+      "fa": "این پدر من است.",
+      "faVowelled": "این پِدَرِ مَن اَست.",
+      "tts": "این پدرِ من است.",
+      "translit": "in pedar-e man ast.",
+      "romanization": "in pedar-e man ast.",
+      "fr": "C'est mon père.",
+      "register": "neutre",
+      "audio": "audio/lessons/a1-05/in-pedar-e-man.mp3",
+      "usageFr": "Pour présenter quelqu'un de ta famille.",
+      "noteFr": "Mot à mot : « ceci père-de moi est ». On retrouve l'ezâfe (-e), comme dans اسمِ من."
+    },
+    {
+      "id": "man-yek-baradar-daram",
+      "fa": "من یک برادر دارم.",
+      "faVowelled": "مَن یِک بَرادَر دارَم.",
+      "translit": "man yek barâdar dâram.",
+      "romanization": "man yek barādar dāram.",
+      "fr": "J'ai un frère.",
+      "register": "neutre",
+      "audio": "audio/lessons/a1-05/man-yek-baradar.mp3",
+      "noteFr": "Après un nombre, le nom reste au singulier : دو برادر (do barâdar), « deux frères »."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a1-05-ex1",
+      "type": "match",
+      "promptFr": "Associe chaque mot à sa traduction.",
+      "pairs": [
+        {
+          "vocabId": "pedar",
+          "with": "fr"
+        },
+        {
+          "vocabId": "madar",
+          "with": "fr"
+        },
+        {
+          "vocabId": "baradar",
+          "with": "fr"
+        },
+        {
+          "vocabId": "khahar",
+          "with": "fr"
+        }
+      ]
+    },
+    {
+      "id": "a1-05-ex2",
+      "type": "mcq",
+      "direction": "fr-to-fa",
+      "promptFr": "Comment dit-on « fille » ?",
+      "options": [
+        "dokhtar",
+        "pesar",
+        "khahar"
+      ],
+      "answer": "dokhtar"
+    },
+    {
+      "id": "a1-05-ex3",
+      "type": "mcq",
+      "direction": "fa-to-fr",
+      "promptFr": "Que veut dire cette phrase ?",
+      "options": [
+        "man-yek-baradar-daram",
+        "in-pedar-e-man-ast",
+        "khanevade"
+      ],
+      "answer": "man-yek-baradar-daram"
+    },
+    {
+      "id": "a1-05-ex4",
+      "type": "typing",
+      "promptFr": "Écris « mère » en persan.",
+      "answer": "مادر"
+    },
+    {
+      "id": "a1-05-ex5",
+      "type": "listening",
+      "mode": "choose",
+      "vocabId": "khahar",
+      "options": [
+        "khahar",
+        "baradar",
+        "madar"
+      ]
+    },
+    {
+      "id": "a1-05-ex6",
+      "type": "listening",
+      "mode": "transcribe",
+      "vocabId": "pedar"
+    }
+  ]
+}

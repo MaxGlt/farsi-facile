@@ -1,0 +1,408 @@
+{
+  "$schema": "../schemas/alphabet.schema.json",
+  "letters": [
+    {
+      "id": "alef", "order": 1, "char": "ا",
+      "name": { "fa": "اَلِف", "translit": "alef", "romanization": "alef" },
+      "sound": { "ipa": "ɒː / ʔ", "descriptionFr": "Au milieu ou en fin de mot : « â » long, entre le « a » de « pâte » et le « o » de « fort ». En début de mot, il porte une voyelle courte (a, e, o)." },
+      "forms": { "isolated": "ا", "initial": "ا", "medial": "ـا", "final": "ـا" },
+      "connectsToNext": false,
+      "audio": "audio/alphabet/alef.mp3",
+      "examples": [
+        { "form": "initial", "fa": "اسب", "faVowelled": "اَسب", "translit": "asb", "romanization": "asb", "fr": "cheval", "audio": "audio/words/asb.mp3" },
+        { "form": "medial", "fa": "نان", "faVowelled": "نان", "translit": "nân", "romanization": "nān", "fr": "pain", "audio": "audio/words/nan.mp3" }
+      ],
+      "tipFr": "Avec un petit trait au-dessus (آ, « alef madd »), il se lit « â » même en début de mot : آب (âb, eau)."
+    },
+    {
+      "id": "be", "order": 2, "char": "ب",
+      "name": { "fa": "بِ", "translit": "be", "romanization": "be" },
+      "sound": { "ipa": "b", "descriptionFr": "Comme le « b » de « bateau »." },
+      "forms": { "isolated": "ب", "initial": "بـ", "medial": "ـبـ", "final": "ـب" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/be.mp3",
+      "examples": [
+        { "form": "initial", "fa": "برادر", "faVowelled": "بَرادَر", "translit": "barâdar", "romanization": "barādar", "fr": "frère", "audio": "audio/words/baradar.mp3" },
+        { "form": "medial", "fa": "سبز", "faVowelled": "سَبْز", "translit": "sabz", "romanization": "sabz", "fr": "vert", "audio": "audio/words/sabz.mp3" },
+        { "form": "final", "fa": "سیب", "faVowelled": "سیب", "translit": "sib", "romanization": "sib", "fr": "pomme", "audio": "audio/words/sib.mp3" },
+        { "form": "isolated", "fa": "کتاب", "faVowelled": "کِتاب", "translit": "ketâb", "romanization": "ketāb", "fr": "livre", "audio": "audio/words/ketab.mp3" }
+      ],
+      "similarLetters": ["pe", "te", "se"],
+      "tipFr": "Un seul point sous la lettre. Même squelette que پ (3 points dessous), ت (2 points dessus) et ث (3 points dessus)."
+    },
+    {
+      "id": "pe", "order": 3, "char": "پ",
+      "name": { "fa": "پِ", "translit": "pe", "romanization": "pe" },
+      "sound": { "ipa": "p", "descriptionFr": "Comme le « p » de « papa »." },
+      "forms": { "isolated": "پ", "initial": "پـ", "medial": "ـپـ", "final": "ـپ" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/pe.mp3",
+      "examples": [
+        { "form": "initial", "fa": "پدر", "faVowelled": "پِدَر", "translit": "pedar", "romanization": "pedar", "fr": "père", "audio": "audio/words/pedar.mp3" }
+      ],
+      "similarLetters": ["be", "te", "se"],
+      "tipFr": "Lettre propre au persan : elle n'existe pas en arabe."
+    },
+    {
+      "id": "te", "order": 4, "char": "ت",
+      "name": { "fa": "تِ", "translit": "te", "romanization": "te" },
+      "sound": { "ipa": "t", "descriptionFr": "Comme le « t » de « table »." },
+      "forms": { "isolated": "ت", "initial": "تـ", "medial": "ـتـ", "final": "ـت" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/te.mp3",
+      "examples": [
+        { "form": "final", "fa": "دست", "faVowelled": "دَست", "translit": "dast", "romanization": "dast", "fr": "main", "audio": "audio/words/dast.mp3" }
+      ],
+      "similarLetters": ["be", "pe", "se"]
+    },
+    {
+      "id": "se", "order": 5, "char": "ث",
+      "name": { "fa": "ثِ", "translit": "se", "romanization": "se" },
+      "sound": { "ipa": "s", "descriptionFr": "Se prononce « s » en persan. On la trouve surtout dans des mots d'origine arabe." },
+      "forms": { "isolated": "ث", "initial": "ثـ", "medial": "ـثـ", "final": "ـث" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/se.mp3",
+      "examples": [
+        { "form": "medial", "fa": "مثال", "faVowelled": "مِثال", "translit": "mesâl", "romanization": "mesāl", "fr": "exemple", "audio": "audio/words/mesal.mp3" }
+      ],
+      "similarLetters": ["be", "pe", "te"],
+      "tipFr": "Le persan a trois lettres pour le son « s » : ث, س et ص."
+    },
+    {
+      "id": "jim", "order": 6, "char": "ج",
+      "name": { "fa": "جیم", "translit": "djim", "romanization": "ǰim" },
+      "sound": { "ipa": "d͡ʒ", "descriptionFr": "« dj », comme dans « djinn »." },
+      "forms": { "isolated": "ج", "initial": "جـ", "medial": "ـجـ", "final": "ـج" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/jim.mp3",
+      "examples": [
+        { "form": "initial", "fa": "جوان", "faVowelled": "جَوان", "translit": "djavân", "romanization": "ǰavān", "fr": "jeune", "audio": "audio/words/javan.mp3" }
+      ],
+      "similarLetters": ["che", "he-jimi", "khe"]
+    },
+    {
+      "id": "che", "order": 7, "char": "چ",
+      "name": { "fa": "چِ", "translit": "tche", "romanization": "če" },
+      "sound": { "ipa": "t͡ʃ", "descriptionFr": "« tch », comme dans « tchèque »." },
+      "forms": { "isolated": "چ", "initial": "چـ", "medial": "ـچـ", "final": "ـچ" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/che.mp3",
+      "examples": [
+        { "form": "initial", "fa": "چای", "faVowelled": "چای", "translit": "tchây", "romanization": "čāy", "fr": "thé", "audio": "audio/words/chay.mp3" }
+      ],
+      "similarLetters": ["jim", "he-jimi", "khe"],
+      "tipFr": "Lettre propre au persan : trois points sous la boucle."
+    },
+    {
+      "id": "he-jimi", "order": 8, "char": "ح",
+      "name": { "fa": "حِ", "translit": "he (djimi)", "romanization": "he-ye ǰimi" },
+      "sound": { "ipa": "h", "descriptionFr": "Un « h » expiré, comme quand on souffle sur une vitre. En persan, il sonne comme ه." },
+      "forms": { "isolated": "ح", "initial": "حـ", "medial": "ـحـ", "final": "ـح" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/he-jimi.mp3",
+      "examples": [
+        { "form": "initial", "fa": "حال", "faVowelled": "حال", "translit": "hâl", "romanization": "hāl", "fr": "état, santé", "audio": "audio/words/hal.mp3" }
+      ],
+      "similarLetters": ["jim", "che", "khe"],
+      "tipFr": "On l'appelle « he djimi » (le h en forme de djim) pour le distinguer de ه."
+    },
+    {
+      "id": "khe", "order": 9, "char": "خ",
+      "name": { "fa": "خِ", "translit": "khe", "romanization": "xe" },
+      "sound": { "ipa": "x", "descriptionFr": "Comme la « jota » espagnole ou le « ch » allemand de « Bach » : un son raclé au fond de la gorge." },
+      "forms": { "isolated": "خ", "initial": "خـ", "medial": "ـخـ", "final": "ـخ" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/khe.mp3",
+      "examples": [
+        { "form": "initial", "fa": "خانه", "faVowelled": "خانِه", "translit": "khâne", "romanization": "xāne", "fr": "maison", "audio": "audio/words/khane.mp3" }
+      ],
+      "similarLetters": ["jim", "che", "he-jimi"]
+    },
+    {
+      "id": "dal", "order": 10, "char": "د",
+      "name": { "fa": "دال", "translit": "dâl", "romanization": "dāl" },
+      "sound": { "ipa": "d", "descriptionFr": "Comme le « d » de « dent »." },
+      "forms": { "isolated": "د", "initial": "د", "medial": "ـد", "final": "ـد" },
+      "connectsToNext": false,
+      "audio": "audio/alphabet/dal.mp3",
+      "examples": [
+        { "form": "initial", "fa": "درس", "faVowelled": "دَرس", "translit": "dars", "romanization": "dars", "fr": "leçon", "audio": "audio/words/dars.mp3" }
+      ],
+      "similarLetters": ["zal"],
+      "tipFr": "Ne se lie jamais à la lettre suivante : après د, on recommence une forme initiale."
+    },
+    {
+      "id": "zal", "order": 11, "char": "ذ",
+      "name": { "fa": "ذال", "translit": "zâl", "romanization": "zāl" },
+      "sound": { "ipa": "z", "descriptionFr": "Se prononce « z » en persan. Surtout dans les mots d'origine arabe." },
+      "forms": { "isolated": "ذ", "initial": "ذ", "medial": "ـذ", "final": "ـذ" },
+      "connectsToNext": false,
+      "audio": "audio/alphabet/zal.mp3",
+      "examples": [
+        { "form": "final", "fa": "کاغذ", "faVowelled": "کاغَذ", "translit": "kâghaz", "romanization": "kāġaz", "fr": "papier", "audio": "audio/words/kaghaz.mp3" }
+      ],
+      "similarLetters": ["dal"],
+      "tipFr": "Le persan a quatre lettres pour le son « z » : ذ, ز, ض et ظ."
+    },
+    {
+      "id": "re", "order": 12, "char": "ر",
+      "name": { "fa": "رِ", "translit": "re", "romanization": "re" },
+      "sound": { "ipa": "ɾ", "descriptionFr": "Un « r » légèrement roulé, comme en espagnol ou en italien." },
+      "forms": { "isolated": "ر", "initial": "ر", "medial": "ـر", "final": "ـر" },
+      "connectsToNext": false,
+      "audio": "audio/alphabet/re.mp3",
+      "examples": [
+        { "form": "medial", "fa": "ایران", "faVowelled": "ایران", "translit": "irân", "romanization": "irān", "fr": "Iran", "audio": "audio/words/iran.mp3" }
+      ],
+      "similarLetters": ["ze", "zhe"]
+    },
+    {
+      "id": "ze", "order": 13, "char": "ز",
+      "name": { "fa": "زِ", "translit": "ze", "romanization": "ze" },
+      "sound": { "ipa": "z", "descriptionFr": "Comme le « z » de « zèbre »." },
+      "forms": { "isolated": "ز", "initial": "ز", "medial": "ـز", "final": "ـز" },
+      "connectsToNext": false,
+      "audio": "audio/alphabet/ze.mp3",
+      "examples": [
+        { "form": "isolated", "fa": "روز", "faVowelled": "روز", "translit": "rouz", "romanization": "ruz", "fr": "jour", "audio": "audio/words/ruz.mp3" }
+      ],
+      "similarLetters": ["re", "zhe"]
+    },
+    {
+      "id": "zhe", "order": 14, "char": "ژ",
+      "name": { "fa": "ژِ", "translit": "je", "romanization": "že" },
+      "sound": { "ipa": "ʒ", "descriptionFr": "Comme le « j » de « jour »." },
+      "forms": { "isolated": "ژ", "initial": "ژ", "medial": "ـژ", "final": "ـژ" },
+      "connectsToNext": false,
+      "audio": "audio/alphabet/zhe.mp3",
+      "examples": [
+        { "form": "initial", "fa": "ژاکت", "faVowelled": "ژاکِت", "tts": "ژاکِت", "translit": "jâket", "romanization": "žāket", "fr": "veste (de « jaquette »)", "audio": "audio/words/zhaket.mp3" }
+      ],
+      "similarLetters": ["re", "ze"],
+      "tipFr": "Lettre propre au persan, fréquente dans les mots empruntés au français."
+    },
+    {
+      "id": "sin", "order": 15, "char": "س",
+      "name": { "fa": "سین", "translit": "sin", "romanization": "sin" },
+      "sound": { "ipa": "s", "descriptionFr": "Comme le « s » de « sac ». C'est le « s » le plus courant." },
+      "forms": { "isolated": "س", "initial": "سـ", "medial": "ـسـ", "final": "ـس" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/sin.mp3",
+      "examples": [
+        { "form": "initial", "fa": "سلام", "faVowelled": "سَلام", "translit": "salâm", "romanization": "salām", "fr": "bonjour", "audio": "audio/words/salam.mp3" }
+      ],
+      "similarLetters": ["shin"]
+    },
+    {
+      "id": "shin", "order": 16, "char": "ش",
+      "name": { "fa": "شین", "translit": "chin", "romanization": "šin" },
+      "sound": { "ipa": "ʃ", "descriptionFr": "Comme le « ch » de « chat »." },
+      "forms": { "isolated": "ش", "initial": "شـ", "medial": "ـشـ", "final": "ـش" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/shin.mp3",
+      "examples": [
+        { "form": "initial", "fa": "شب", "faVowelled": "شَب", "translit": "chab", "romanization": "šab", "fr": "nuit", "audio": "audio/words/shab.mp3" }
+      ],
+      "similarLetters": ["sin"]
+    },
+    {
+      "id": "sad", "order": 17, "char": "ص",
+      "name": { "fa": "صاد", "translit": "sâd", "romanization": "sād" },
+      "sound": { "ipa": "s", "descriptionFr": "Se prononce « s » en persan." },
+      "forms": { "isolated": "ص", "initial": "صـ", "medial": "ـصـ", "final": "ـص" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/sad.mp3",
+      "examples": [
+        { "form": "initial", "fa": "صبح", "faVowelled": "صُبح", "translit": "sobh", "romanization": "sobh", "fr": "matin", "audio": "audio/words/sobh.mp3" }
+      ],
+      "similarLetters": ["zad"]
+    },
+    {
+      "id": "zad", "order": 18, "char": "ض",
+      "name": { "fa": "ضاد", "translit": "zâd", "romanization": "zād" },
+      "sound": { "ipa": "z", "descriptionFr": "Se prononce « z » en persan." },
+      "forms": { "isolated": "ض", "initial": "ضـ", "medial": "ـضـ", "final": "ـض" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/zad.mp3",
+      "examples": [
+        { "form": "initial", "fa": "ضعیف", "faVowelled": "ضَعیف", "translit": "za'if", "romanization": "zaʔif", "fr": "faible", "audio": "audio/words/zaif.mp3" }
+      ],
+      "similarLetters": ["sad"]
+    },
+    {
+      "id": "ta", "order": 19, "char": "ط",
+      "name": { "fa": "طا", "translit": "tâ", "romanization": "tā" },
+      "sound": { "ipa": "t", "descriptionFr": "Se prononce « t » en persan, comme ت." },
+      "forms": { "isolated": "ط", "initial": "طـ", "medial": "ـطـ", "final": "ـط" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/ta.mp3",
+      "examples": [
+        { "form": "initial", "fa": "طلا", "faVowelled": "طَلا", "translit": "talâ", "romanization": "talā", "fr": "or (le métal)", "audio": "audio/words/tala.mp3" }
+      ],
+      "similarLetters": ["za"]
+    },
+    {
+      "id": "za", "order": 20, "char": "ظ",
+      "name": { "fa": "ظا", "translit": "zâ", "romanization": "zā" },
+      "sound": { "ipa": "z", "descriptionFr": "Se prononce « z » en persan." },
+      "forms": { "isolated": "ظ", "initial": "ظـ", "medial": "ـظـ", "final": "ـظ" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/za.mp3",
+      "examples": [
+        { "form": "initial", "fa": "ظهر", "faVowelled": "ظُهر", "translit": "zohr", "romanization": "zohr", "fr": "midi", "audio": "audio/words/zohr.mp3" }
+      ],
+      "similarLetters": ["ta"]
+    },
+    {
+      "id": "eyn", "order": 21, "char": "ع",
+      "name": { "fa": "عین", "translit": "'eyn", "romanization": "ʔeyn" },
+      "sound": { "ipa": "ʔ", "descriptionFr": "Un petit arrêt de la voix (coup de glotte), comme entre les deux voyelles de « ah‿oh ! ». En début de mot, on ne l'entend presque pas." },
+      "forms": { "isolated": "ع", "initial": "عـ", "medial": "ـعـ", "final": "ـع" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/eyn.mp3",
+      "examples": [
+        { "form": "initial", "fa": "ساعت", "faVowelled": "ساعَت", "translit": "sâ'at", "romanization": "sāʔat", "fr": "heure, montre", "audio": "audio/words/saat.mp3" }
+      ],
+      "similarLetters": ["gheyn"],
+      "tipFr": "Ses formes changent beaucoup : comparez ع (isolée) et ـعـ (médiane)."
+    },
+    {
+      "id": "gheyn", "order": 22, "char": "غ",
+      "name": { "fa": "غین", "translit": "gheyn", "romanization": "ġeyn" },
+      "sound": { "ipa": "ɣ ~ ɢ", "descriptionFr": "Proche du « r » grasseyé parisien, au fond de la gorge. En persan, il sonne comme ق." },
+      "forms": { "isolated": "غ", "initial": "غـ", "medial": "ـغـ", "final": "ـغ" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/gheyn.mp3",
+      "examples": [
+        { "form": "initial", "fa": "غذا", "faVowelled": "غَذا", "translit": "ghazâ", "romanization": "ġazā", "fr": "nourriture, repas", "audio": "audio/words/ghaza.mp3" }
+      ],
+      "similarLetters": ["eyn"]
+    },
+    {
+      "id": "fe", "order": 23, "char": "ف",
+      "name": { "fa": "فِ", "translit": "fe", "romanization": "fe" },
+      "sound": { "ipa": "f", "descriptionFr": "Comme le « f » de « fleur »." },
+      "forms": { "isolated": "ف", "initial": "فـ", "medial": "ـفـ", "final": "ـف" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/fe.mp3",
+      "examples": [
+        { "form": "final", "fa": "لطف", "faVowelled": "لُطف", "translit": "lotf", "romanization": "lotf", "fr": "gentillesse (لطفاً : s'il te plaît)", "audio": "audio/words/lotf.mp3" }
+      ],
+      "similarLetters": ["ghaf"]
+    },
+    {
+      "id": "ghaf", "order": 24, "char": "ق",
+      "name": { "fa": "قاف", "translit": "ghâf", "romanization": "qāf" },
+      "sound": { "ipa": "ɢ", "descriptionFr": "Un « g » prononcé très au fond de la gorge. En persan, il sonne comme غ." },
+      "forms": { "isolated": "ق", "initial": "قـ", "medial": "ـقـ", "final": "ـق" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/ghaf.mp3",
+      "examples": [
+        { "form": "initial", "fa": "قند", "faVowelled": "قَند", "translit": "ghand", "romanization": "qand", "fr": "sucre (en morceau)", "audio": "audio/words/ghand.mp3" }
+      ],
+      "similarLetters": ["fe"],
+      "tipFr": "Deux points au-dessus, et une boucle qui descend sous la ligne, contrairement à ف."
+    },
+    {
+      "id": "kaf", "order": 25, "char": "ک",
+      "name": { "fa": "کاف", "translit": "kâf", "romanization": "kāf" },
+      "sound": { "ipa": "k", "descriptionFr": "Comme le « k » de « kilo »." },
+      "forms": { "isolated": "ک", "initial": "کـ", "medial": "ـکـ", "final": "ـک" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/kaf.mp3",
+      "examples": [
+        { "form": "initial", "fa": "کتاب", "faVowelled": "کِتاب", "translit": "ketâb", "romanization": "ketāb", "fr": "livre", "audio": "audio/words/ketab.mp3" }
+      ],
+      "similarLetters": ["gaf"],
+      "tipFr": "Attention : le ک persan (U+06A9) est différent du ك arabe (U+0643). Le site accepte les deux quand vous tapez."
+    },
+    {
+      "id": "gaf", "order": 26, "char": "گ",
+      "name": { "fa": "گاف", "translit": "gâf", "romanization": "gāf" },
+      "sound": { "ipa": "ɡ", "descriptionFr": "Comme le « g » de « gare »." },
+      "forms": { "isolated": "گ", "initial": "گـ", "medial": "ـگـ", "final": "ـگ" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/gaf.mp3",
+      "examples": [
+        { "form": "final", "fa": "سگ", "faVowelled": "سَگ", "translit": "sag", "romanization": "sag", "fr": "chien", "audio": "audio/words/sag.mp3" }
+      ],
+      "similarLetters": ["kaf"],
+      "tipFr": "Lettre propre au persan : c'est un ک avec une barre de plus."
+    },
+    {
+      "id": "lam", "order": 27, "char": "ل",
+      "name": { "fa": "لام", "translit": "lâm", "romanization": "lām" },
+      "sound": { "ipa": "l", "descriptionFr": "Comme le « l » de « lune »." },
+      "forms": { "isolated": "ل", "initial": "لـ", "medial": "ـلـ", "final": "ـل" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/lam.mp3",
+      "examples": [
+        { "form": "final", "fa": "گل", "faVowelled": "گُل", "translit": "gol", "romanization": "gol", "fr": "fleur", "audio": "audio/words/gol.mp3" }
+      ],
+      "tipFr": "Suivi d'un ا, il forme une ligature spéciale : لا (lâ)."
+    },
+    {
+      "id": "mim", "order": 28, "char": "م",
+      "name": { "fa": "میم", "translit": "mim", "romanization": "mim" },
+      "sound": { "ipa": "m", "descriptionFr": "Comme le « m » de « maman »." },
+      "forms": { "isolated": "م", "initial": "مـ", "medial": "ـمـ", "final": "ـم" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/mim.mp3",
+      "examples": [
+        { "form": "initial", "fa": "مادر", "faVowelled": "مادَر", "translit": "mâdar", "romanization": "mādar", "fr": "mère", "audio": "audio/words/madar.mp3" }
+      ]
+    },
+    {
+      "id": "nun", "order": 29, "char": "ن",
+      "name": { "fa": "نون", "translit": "noun", "romanization": "nun" },
+      "sound": { "ipa": "n", "descriptionFr": "Comme le « n » de « nez »." },
+      "forms": { "isolated": "ن", "initial": "نـ", "medial": "ـنـ", "final": "ـن" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/nun.mp3",
+      "examples": [
+        { "form": "initial", "fa": "نان", "faVowelled": "نان", "translit": "nân", "romanization": "nān", "fr": "pain", "audio": "audio/words/nan.mp3" }
+      ],
+      "similarLetters": ["be", "te"],
+      "tipFr": "En début et en milieu de mot, il ressemble à ب avec le point au-dessus."
+    },
+    {
+      "id": "vav", "order": 30, "char": "و",
+      "name": { "fa": "واو", "translit": "vâv", "romanization": "vāv" },
+      "sound": { "ipa": "v / uː / o", "descriptionFr": "Consonne « v », ou voyelle « ou » (comme dans « loup »), parfois « o »." },
+      "forms": { "isolated": "و", "initial": "و", "medial": "ـو", "final": "ـو" },
+      "connectsToNext": false,
+      "audio": "audio/alphabet/vav.mp3",
+      "examples": [
+        { "form": "medial", "fa": "خوب", "faVowelled": "خوب", "translit": "khoub", "romanization": "xub", "fr": "bon, bien", "audio": "audio/words/khub.mp3" }
+      ],
+      "tipFr": "Seul, entre deux mots, و veut dire « et » et se prononce « o » ou « va »."
+    },
+    {
+      "id": "he", "order": 31, "char": "ه",
+      "name": { "fa": "هِ", "translit": "he", "romanization": "he" },
+      "sound": { "ipa": "h / e", "descriptionFr": "Un « h » aspiré, comme en anglais (« hello »). En fin de mot, il note souvent la voyelle « e »." },
+      "forms": { "isolated": "ه", "initial": "هـ", "medial": "ـهـ", "final": "ـه" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/he.mp3",
+      "examples": [
+        { "form": "medial", "fa": "شهر", "faVowelled": "شَهر", "translit": "chahr", "romanization": "šahr", "fr": "ville", "audio": "audio/words/shahr.mp3" },
+        { "form": "final", "fa": "خانه", "faVowelled": "خانِه", "translit": "khâne", "romanization": "xāne", "fr": "maison", "audio": "audio/words/khane.mp3" }
+      ],
+      "similarLetters": ["he-jimi"],
+      "tipFr": "Ses quatre formes sont très différentes : c'est la lettre la plus « changeante »."
+    },
+    {
+      "id": "ye", "order": 32, "char": "ی",
+      "name": { "fa": "یِ", "translit": "ye", "romanization": "ye" },
+      "sound": { "ipa": "j / iː", "descriptionFr": "Consonne « y » (comme dans « yoga »), ou voyelle « i » longue." },
+      "forms": { "isolated": "ی", "initial": "یـ", "medial": "ـیـ", "final": "ـی" },
+      "connectsToNext": true,
+      "audio": "audio/alphabet/ye.mp3",
+      "examples": [
+        { "form": "medial", "fa": "سیب", "faVowelled": "سیب", "translit": "sib", "romanization": "sib", "fr": "pomme", "audio": "audio/words/sib.mp3" },
+        { "form": "final", "fa": "آبی", "faVowelled": "آبی", "translit": "âbi", "romanization": "ābi", "fr": "bleu", "audio": "audio/words/abi.mp3" }
+      ],
+      "tipFr": "En persan, le ی final n'a pas de points (contrairement au ي arabe). Le site accepte les deux quand vous tapez."
+    }
+  ]
+}

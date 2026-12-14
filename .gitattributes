@@ -1,0 +1,5 @@
+# Fins de ligne identiques pour tous les contributeurs (Windows, macOS, Linux).
+* text=auto eol=lf
+*.mp3 binary
+*.png binary
+*.jpg binary

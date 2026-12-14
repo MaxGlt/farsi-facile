@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "anecdotes": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "titleFr": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Titre court, ex. « Du bleu persan à l'azur »"
+          },
+          "textFr": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 420,
+            "description": "2 ou 3 phrases, 420 caractères au plus. Uniquement des faits que les sources confirment."
+          },
+          "vocabIds": {
+            "description": "Mots de leçon sur lesquels afficher l'anecdote",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          },
+          "letterIds": {
+            "description": "Lettres de l'alphabet sur lesquelles afficher l'anecdote",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          },
+          "sources": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Titre lisible, ex. « CNRTL, étymologie de « azur » »"
+                },
+                "url": {
+                  "description": "Lien vers la page consultée (facultatif pour un livre)",
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "label"
+              ]
+            },
+            "description": "Au moins une source qui confirme TOUT le texte"
+          }
+        },
+        "required": [
+          "id",
+          "titleFr",
+          "textFr",
+          "sources"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "anecdotes"
+  ]
+}
