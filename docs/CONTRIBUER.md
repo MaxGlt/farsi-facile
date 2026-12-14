@@ -53,10 +53,17 @@ La leçon apparaît automatiquement sur le site : aucun code à modifier.
 ```json
 { "id": "a1-04-ex1", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Comment dit-on « mère » ?", "options": ["madar", "pedar", "baradar"], "answer": "madar" }
 { "id": "a1-04-ex2", "type": "match", "promptFr": "Associe…", "pairs": [{ "vocabId": "madar", "with": "fr" }, { "vocabId": "pedar", "with": "image" }] }
-{ "id": "a1-04-ex3", "type": "typing", "promptFr": "Écris « mère » en persan.", "answer": "مادر", "acceptedAnswers": [] }
+{ "id": "a1-04-ex3", "type": "typing", "promptFr": "Écris « mère » en persan.", "answer": "مادر", "vocabId": "madar" }
 { "id": "a1-04-ex4", "type": "listening", "mode": "choose", "vocabId": "madar", "options": ["madar", "pedar"] }
 { "id": "a1-04-ex5", "type": "listening", "mode": "transcribe", "vocabId": "madar" }
 ```
+
+Pensez aux débutants qui ne savent pas encore lire :
+
+- Un exercice `typing` indique le mot attendu avec `vocabId` (ou `hint` si le mot n'est pas dans la leçon). Le site affiche alors sa prononciation et propose un modèle à recopier.
+- Une consigne qui cite du persan donne sa prononciation entre parenthèses : « Ton ami te dit « مرسی » (mersi). »
+
+Les tests vérifient ces deux règles.
 
 Pour `typing` et `transcribe`, inutile de lister les variantes avec ou sans voyelles, avec ي/ك arabes ou avec un espace à la place du demi-espace : la correction les accepte déjà.
 
