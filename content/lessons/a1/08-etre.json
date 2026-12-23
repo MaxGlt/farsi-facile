@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schemas/lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "a1-08-etre",
+  "level": "A1",
+  "order": 8,
+  "title": { "fr": "Le verbe « être »", "fa": "بودن" },
+  "descriptionFr": "Conjuguer « être » au présent, avec les pronoms, et dire ce que l'on n'est pas.",
+  "estimatedMinutes": 10,
+  "prerequisites": ["a1-07-jours"],
+  "objectivesFr": [
+    "Reconnaître les six pronoms : je, tu, il ou elle, nous, vous, ils ou elles",
+    "Conjuguer « être » au présent",
+    "Poser une question et répondre par la négative"
+  ],
+  "vocabulary": [
+    { "id": "budan", "fa": "بودن", "faVowelled": "بودَن", "translit": "boudan", "romanization": "budan", "fr": "être", "noteFr": "C'est l'infinitif. Au présent, le verbe change de forme : hastam, hasti, ast…" },
+    { "id": "man-hastam", "fa": "من هستم", "faVowelled": "مَن هَستَم", "translit": "man hastam", "romanization": "man hastam", "fr": "je suis", "noteFr": "La terminaison ـم (-am) suffit à indiquer « je » : on peut omettre من (man). Elle s'attache aussi à un adjectif : خوبم (khoubam), « je vais bien »." },
+    { "id": "to-hasti", "fa": "تو هستی", "faVowelled": "تو هَستی", "translit": "to hasti", "romanization": "to hasti", "fr": "tu es", "register": "familier", "usageFr": "Avec un ami, un enfant, un proche.", "noteFr": "تو se prononce « to », avec un o court." },
+    { "id": "u-ast", "fa": "او است", "faVowelled": "او اَست", "translit": "ou ast", "romanization": "u ast", "fr": "il est / elle est", "noteFr": "Un seul pronom pour « il » et « elle » : او (ou). À l'oral, ast devient souvent « e » : خوبه (khoube), « c'est bien »." },
+    { "id": "ma-hastim", "fa": "ما هستیم", "faVowelled": "ما هَستیم", "translit": "mâ hastim", "romanization": "mā hastim", "fr": "nous sommes" },
+    { "id": "shoma-hastid", "fa": "شما هستید", "faVowelled": "شُما هَستید", "translit": "chomâ hastid", "romanization": "šomā hastid", "fr": "vous êtes", "noteFr": "Comme en français, شما (chomâ) s'adresse à plusieurs personnes, ou à une seule que l'on vouvoie." },
+    { "id": "anha-hastand", "fa": "آن‌ها هستند", "faVowelled": "آن‌ها هَستَند", "translit": "ânhâ hastand", "romanization": "ānhā hastand", "fr": "ils sont / elles sont", "noteFr": "آن‌ها s'écrit avec un demi-espace. À l'oral, on dit plutôt « ounâ »." },
+    { "id": "shoma-irani-hastid", "fa": "شما ایرانی هستید؟", "faVowelled": "شُما ایرانی هَستید؟", "translit": "chomâ irâni hastid ?", "romanization": "šomā irāni hastid?", "fr": "Êtes-vous iranien(ne) ?", "register": "formel", "usageFr": "Pour faire connaissance poliment.", "noteFr": "Le verbe se place à la fin. L'ordre des mots est le même dans la question et dans l'affirmation : c'est l'intonation qui change." },
+    { "id": "u-daneshju-nist", "fa": "او دانشجو نیست.", "faVowelled": "او دانِشجو نیست.", "translit": "ou dânechdjou nist.", "romanization": "u dānešju nist.", "fr": "Il/Elle n'est pas étudiant(e).", "register": "neutre", "noteFr": "نیست (nist) est la négation de است (ast). « Je ne suis pas » se dit نیستم (nistam)." }
+  ],
+  "exercises": [
+    { "id": "a1-08-ex1", "type": "match", "promptFr": "Associe chaque forme à sa traduction.", "pairs": [
+      { "vocabId": "man-hastam", "with": "fr" },
+      { "vocabId": "to-hasti", "with": "fr" },
+      { "vocabId": "u-ast", "with": "fr" },
+      { "vocabId": "ma-hastim", "with": "fr" }
+    ] },
+    { "id": "a1-08-ex2", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Comment dit-on « nous sommes » ?", "options": ["shoma-hastid", "ma-hastim", "anha-hastand"], "answer": "ma-hastim" },
+    { "id": "a1-08-ex3", "type": "mcq", "direction": "fa-to-fr", "promptFr": "De qui parle-t-on ?", "options": ["anha-hastand", "u-ast", "shoma-hastid"], "answer": "anha-hastand" },
+    { "id": "a1-08-ex4", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Tu veux savoir si une personne que tu vouvoies vient d'Iran. Que lui demandes-tu ?", "options": ["shoma-irani-hastid", "u-daneshju-nist", "shoma-hastid"], "answer": "shoma-irani-hastid" },
+    { "id": "a1-08-ex5", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Que veut dire cette phrase ?", "options": ["u-daneshju-nist", "shoma-irani-hastid", "u-ast"], "answer": "u-daneshju-nist" },
+    { "id": "a1-08-ex6", "type": "typing", "promptFr": "Écris « je suis » en persan.", "answer": "من هستم", "acceptedAnswers": ["هستم"], "vocabId": "man-hastam" }
+  ]
+}
