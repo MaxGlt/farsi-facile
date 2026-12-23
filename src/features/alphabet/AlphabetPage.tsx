@@ -20,6 +20,9 @@ export function AlphabetPage() {
         <p className="mt-2 text-sm text-stone-600">
           {seen.length} / {letters.length} lettres découvertes · touche une lettre pour l'étudier
         </p>
+        <Link to="/alphabet/quiz" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-700 px-5 py-2.5 font-semibold text-white hover:bg-brand-800">
+          Faire le quiz<Icon name="arrowRight" size={18} />
+        </Link>
       </div>
 
       {/* La grille suit le sens de lecture persan : la première lettre est en haut à droite. */}
