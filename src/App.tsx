@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router";
 import { Layout } from "@/components/Layout";
 import { HomePage } from "@/features/progress/HomePage";
 import { AlphabetPage } from "@/features/alphabet/AlphabetPage";
+import { AlphabetQuizPage } from "@/features/alphabet/AlphabetQuizPage";
 import { LetterPage } from "@/features/alphabet/LetterPage";
 import { LessonListPage } from "@/features/lessons/LessonListPage";
 import { LessonPlayer } from "@/features/lessons/LessonPlayer";
@@ -15,6 +16,7 @@ export function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="alphabet" element={<AlphabetPage />} />
+        <Route path="alphabet/quiz" element={<AlphabetQuizPage />} />
         <Route path="alphabet/:letterId" element={<LetterPage />} />
         <Route path="lecons" element={<LessonListPage />} />
         <Route path="revision" element={<ReviewPage />} />

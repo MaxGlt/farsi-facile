@@ -13,6 +13,7 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { AudioButton } from "@/components/persian/AudioButton";
 import { DisplayToggles } from "@/components/persian/DisplayToggles";
 import { PersianText } from "@/components/persian/PersianText";
+import { RegisterBadge } from "@/components/persian/RegisterBadge";
 import { ExerciseRenderer } from "@/features/exercises/ExerciseRenderer";
 import type { ExerciseResult } from "@/features/exercises/types";
 import { anecdotesForVocab, getLesson } from "@/lib/content";
@@ -23,8 +24,6 @@ import { useSrs } from "@/stores/srs";
 import { Icon } from "@/components/ui/Icon";
 import { AnecdoteCard } from "@/components/AnecdoteCard";
 
-/** Libellés des registres, affichés en badge (du plus relâché au plus soigné). */
-const REGISTER_LABEL = { familier: "familier", neutre: "courant", formel: "poli", soutenu: "soutenu" } as const;
 const PRAISE = ["Bravo !", "Excellent !", "Parfait !", "آفرین ! (âfarin, bravo !)", "Très bien !"];
 const SOFT_MISS = ["Presque !", "Pas tout à fait.", "On y est presque !"];
 
@@ -164,9 +163,7 @@ function LearnStep({ lesson, item, index, onPrev, onNext }: {
         {item.image && <img src={import.meta.env.BASE_URL + item.image} alt="" className="h-20 w-20" />}
         <PersianText word={item} size="xl" />
         <AudioButton src={item.audio} text={item.tts ?? item.fa} />
-        {item.register && (
-          <span className="rounded-full bg-stone-100 px-3 py-1 text-sm font-medium text-stone-700">registre {REGISTER_LABEL[item.register]}</span>
-        )}
+        {item.register && <RegisterBadge register={item.register} />}
         {item.usageFr && (
           <div className="w-full rounded-xl bg-brand-50 p-3 text-stone-800">
             <p className="text-sm font-semibold text-brand-900">Quand l'utiliser ?</p>

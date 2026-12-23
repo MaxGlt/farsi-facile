@@ -4,10 +4,10 @@ Site gratuit et open source pour apprendre le persan (farsi), pour les francopho
 
 **Accéder au site : https://maxglt.github.io/farsi-facile/**
 
-- **Alphabet** : les 32 lettres, leurs 4 formes, leur son et des mots d'exemple.
+- **Alphabet** : les 32 lettres, leurs 4 formes, leur son et des mots d'exemple, avec un quiz pour les reconnaître.
 - **Leçons A1** : vocabulaire avec persan, translittération et traduction, que l'on peut afficher ou masquer.
 - **Exercices** : QCM, association mot/image, écriture au clavier persan virtuel, écoute.
-- **Révision espacée** (algorithme SM-2) des mots appris.
+- **Révision espacée** (algorithme SM-2) des mots appris : persan → français, français → persan ou à l'écoute.
 - **Progression** : série de jours, mots appris, leçons terminées. Elle est stockée uniquement dans le navigateur.
 
 ## Installation
@@ -71,8 +71,6 @@ Voir [docs/CONTRIBUER.md](docs/CONTRIBUER.md) pour écrire une leçon (aucune co
 **v0.2 : compléter l'A1**
 - Leçons : les jours, « avoir » et « être ». (Faites : salutations, chiffres, couleurs, se présenter, la famille, la nourriture.)
 - Remplacer la voix de synthèse par des enregistrements de locuteurs natifs (appel à contributions), en commençant par les noms de lettres.
-- Quiz de l'alphabet : reconnaître une lettre dans ses 4 formes.
-- Révision dans les deux sens (fa → fr et fr → fa) et à l'écoute.
 - Chiffres persans (۱۲۳) dans les exercices de nombres.
 
 **Rubrique Histoire**

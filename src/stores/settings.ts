@@ -5,6 +5,9 @@ import { appStorage, STORAGE_PREFIX } from "@/lib/storage";
 
 export type TranslitStyle = "fr" | "standard";
 
+/** Recto des cartes de révision : le persan, le français ou le son seul. */
+export type ReviewMode = "fa-to-fr" | "fr-to-fa" | "listening";
+
 export interface DisplaySettings {
   showPersian: boolean;
   showTranslit: boolean;
@@ -12,6 +15,7 @@ export interface DisplaySettings {
   /** affiche les voyelles courtes (harakat) : utile au début, à retirer ensuite */
   showVowels: boolean;
   translitStyle: TranslitStyle;
+  reviewMode: ReviewMode;
 }
 
 interface SettingsState extends DisplaySettings {
@@ -24,6 +28,7 @@ export const DEFAULT_SETTINGS: DisplaySettings = {
   showTranslation: true,
   showVowels: true,
   translitStyle: "fr",
+  reviewMode: "fa-to-fr",
 };
 
 export const useSettings = create<SettingsState>()(
