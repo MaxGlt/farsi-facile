@@ -2,7 +2,7 @@
 import { useSettings, type DisplaySettings } from "@/stores/settings";
 import { Icon } from "@/components/ui/Icon";
 
-const TOGGLES: ReadonlyArray<{ key: keyof Omit<DisplaySettings, "translitStyle">; label: string }> = [
+const TOGGLES: ReadonlyArray<{ key: keyof Omit<DisplaySettings, "translitStyle" | "reviewMode">; label: string }> = [
   { key: "showPersian", label: "Persan" },
   { key: "showVowels", label: "Voyelles" },
   { key: "showTranslit", label: "Translittération" },

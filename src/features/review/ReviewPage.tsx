@@ -1,6 +1,7 @@
 /**
  * Session de révision (flashcards + SM-2).
- * Recto : le mot persan (et l'audio). Verso : translittération + traduction.
+ * Recto, au choix : le mot persan (et l'audio), sa traduction, ou l'audio seul.
+ * Verso : persan, translittération et traduction.
  * L'utilisateur s'auto-évalue ; une carte ratée revient en fin de session.
  */
 import { useState, type ReactNode } from "react";
@@ -9,16 +10,26 @@ import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { AudioButton } from "@/components/persian/AudioButton";
 import { PersianText } from "@/components/persian/PersianText";
+import { RegisterBadge } from "@/components/persian/RegisterBadge";
 import { vocabById } from "@/lib/content";
 import { diffDays, todayISO } from "@/lib/dates";
 import { useProgress } from "@/stores/progress";
+import { useSettings, type ReviewMode } from "@/stores/settings";
 import { useSrs } from "@/stores/srs";
 import { GRADE_BUTTONS, isDue, type Grade } from "./sm2";
+
+const MODES: ReadonlyArray<{ value: ReviewMode; label: string }> = [
+  { value: "fa-to-fr", label: "Persan → français" },
+  { value: "fr-to-fa", label: "Français → persan" },
+  { value: "listening", label: "À l'écoute" },
+];
 
 export function ReviewPage() {
   const cards = useSrs((s) => s.cards);
   const grade = useSrs((s) => s.grade);
   const recordActivity = useProgress((s) => s.recordActivity);
+  const mode = useSettings((s) => s.reviewMode);
+  const updateSettings = useSettings((s) => s.update);
   const today = todayISO();
 
   // File figée au démarrage : noter une carte ne doit pas réordonner la session en cours.
@@ -77,9 +88,39 @@ export function ReviewPage() {
         <span className="shrink-0 text-sm text-stone-600">{pos}/{queue.length}</span>
       </div>
 
+      <div role="radiogroup" aria-label="Sens de la révision" className="flex flex-wrap gap-2">
+        {MODES.map((m) => (
+          <button
+            key={m.value}
+            type="button"
+            role="radio"
+            aria-checked={mode === m.value}
+            onClick={() => updateSettings({ reviewMode: m.value })}
+            className={`min-h-9 rounded-full border-2 px-3 text-sm font-medium ${mode === m.value ? "border-brand-700 bg-brand-700 text-white" : "border-stone-300 bg-white text-stone-700"}`}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+
       <article className="flex min-h-72 flex-col items-center justify-center gap-4 rounded-3xl bg-white p-6 shadow-sm" aria-live="polite">
-        <PersianText word={item} size="xl" layers={revealed ? { persian: true, translit: true, translation: true } : { persian: true, translit: false, translation: false }} />
-        <AudioButton src={item.audio} text={item.tts ?? item.fa} />
+        {revealed ? (
+          <PersianText word={item} size="xl" layers={{ persian: true, translit: true, translation: true }} />
+        ) : mode === "fa-to-fr" ? (
+          <PersianText word={item} size="xl" layers={{ persian: true, translit: false, translation: false }} />
+        ) : mode === "fr-to-fa" ? (
+          <>
+            <p className="text-center text-3xl font-medium">{item.fr}</p>
+            {/* Départage les mots de même traduction (« merci » : mersi ou mamnun). */}
+            {item.register && <RegisterBadge register={item.register} />}
+          </>
+        ) : (
+          <p className="text-stone-700">Écoute, puis retrouve le mot et son sens.</p>
+        )}
+        {/* En français → persan, l'audio donnerait la réponse : il n'apparaît qu'au verso. */}
+        {(revealed || mode !== "fr-to-fa") && (
+          <AudioButton key={`${id}-${mode}`} src={item.audio} text={item.tts ?? item.fa} big={!revealed && mode === "listening"} />
+        )}
         {revealed && item.usageFr && <p className="text-sm text-stone-700"><strong>Quand l'utiliser ?</strong> {item.usageFr}</p>}
         {revealed && item.noteFr && <p className="text-sm text-stone-700"><strong>À savoir :</strong> {item.noteFr}</p>}
       </article>
