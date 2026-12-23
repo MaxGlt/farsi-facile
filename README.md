@@ -69,7 +69,8 @@ Voir [docs/CONTRIBUER.md](docs/CONTRIBUER.md) pour écrire une leçon (aucune co
 ## Feuille de route
 
 **v0.2 : compléter l'A1**
-- Leçons : les jours, « avoir » et « être ». (Faites : salutations, chiffres, couleurs, se présenter, la famille, la nourriture.)
+- Leçons : « avoir » et « être ». (Faites : salutations, chiffres, couleurs, se présenter, la famille, la nourriture, les jours.)
+- Audio de la leçon « Les jours de la semaine », à générer avec `scripts/generate-audio.py` ou à enregistrer.
 - Remplacer la voix de synthèse par des enregistrements de locuteurs natifs (appel à contributions), en commençant par les noms de lettres.
 - Chiffres persans (۱۲۳) dans les exercices de nombres.
 

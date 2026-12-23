@@ -1,0 +1,214 @@
+{
+  "$schema": "../../schemas/lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "a1-07-jours",
+  "level": "A1",
+  "order": 7,
+  "title": {
+    "fr": "Les jours de la semaine",
+    "fa": "روزهای هفته"
+  },
+  "descriptionFr": "Nommer les sept jours grâce aux chiffres déjà appris, et dire quel jour on est.",
+  "estimatedMinutes": 10,
+  "prerequisites": [
+    "a1-06-nourriture"
+  ],
+  "objectivesFr": [
+    "Nommer les sept jours de la semaine",
+    "Retrouver un jour à partir des chiffres de 1 à 5",
+    "Demander et dire quel jour on est"
+  ],
+  "vocabulary": [
+    {
+      "id": "hafte",
+      "fa": "هفته",
+      "faVowelled": "هَفتِه",
+      "translit": "hafté",
+      "romanization": "hafte",
+      "fr": "semaine",
+      "noteFr": "Ressemble à هفت (haft), « sept » : la semaine a sept jours."
+    },
+    {
+      "id": "shanbe",
+      "fa": "شنبه",
+      "faVowelled": "شَنبِه",
+      "translit": "chanbé",
+      "romanization": "šanbe",
+      "fr": "samedi",
+      "noteFr": "C'est le premier jour de la semaine en Iran. À l'oral, on entend « chambé » : le n devient m devant b."
+    },
+    {
+      "id": "yekshanbe",
+      "fa": "یکشنبه",
+      "faVowelled": "یِکشَنبِه",
+      "translit": "yekchanbé",
+      "romanization": "yekšanbe",
+      "fr": "dimanche",
+      "noteFr": "یک (yek, un) + شنبه : le premier jour après samedi. On compte ainsi jusqu'à jeudi."
+    },
+    {
+      "id": "doshanbe",
+      "fa": "دوشنبه",
+      "faVowelled": "دوشَنبِه",
+      "translit": "dochanbé",
+      "romanization": "došanbe",
+      "fr": "lundi",
+      "noteFr": "دو (do, deux) + شنبه."
+    },
+    {
+      "id": "seshanbe",
+      "fa": "سه‌شنبه",
+      "faVowelled": "سه‌شَنبِه",
+      "translit": "sechanbé",
+      "romanization": "sešanbe",
+      "fr": "mardi",
+      "noteFr": "سه (se, trois) + شنبه, séparés par un demi-espace."
+    },
+    {
+      "id": "chaharshanbe",
+      "fa": "چهارشنبه",
+      "faVowelled": "چَهارشَنبِه",
+      "translit": "tchahârchanbé",
+      "romanization": "čahāršanbe",
+      "fr": "mercredi",
+      "noteFr": "چهار (tchahâr, quatre) + شنبه."
+    },
+    {
+      "id": "panjshanbe",
+      "fa": "پنجشنبه",
+      "faVowelled": "پَنجشَنبِه",
+      "translit": "pandjchanbé",
+      "romanization": "panǰšanbe",
+      "fr": "jeudi",
+      "noteFr": "پنج (pandj, cinq) + شنبه. On voit aussi پنج‌شنبه, avec un demi-espace."
+    },
+    {
+      "id": "jome",
+      "fa": "جمعه",
+      "faVowelled": "جُمعِه",
+      "translit": "djom'é",
+      "romanization": "ǰomʔe",
+      "fr": "vendredi",
+      "noteFr": "Le seul jour sans شنبه. C'est le jour de repos en Iran."
+    },
+    {
+      "id": "emruz",
+      "fa": "امروز",
+      "faVowelled": "اِمروز",
+      "translit": "emrouz",
+      "romanization": "emruz",
+      "fr": "aujourd'hui",
+      "noteFr": "On y reconnaît روز (rouz), « jour »."
+    },
+    {
+      "id": "emruz-che-ruzi-ast",
+      "fa": "امروز چه روزی است؟",
+      "faVowelled": "اِمروز چه روزی اَست؟",
+      "translit": "emrouz tche rouzi ast ?",
+      "romanization": "emruz če ruzi ast?",
+      "fr": "Quel jour sommes-nous ?",
+      "register": "neutre",
+      "usageFr": "Pour demander le jour de la semaine, à n'importe qui."
+    },
+    {
+      "id": "emruz-doshanbe-ast",
+      "fa": "امروز دوشنبه است.",
+      "faVowelled": "اِمروز دوشَنبِه اَست.",
+      "translit": "emrouz dochanbé ast.",
+      "romanization": "emruz došanbe ast.",
+      "fr": "Aujourd'hui, c'est lundi.",
+      "register": "neutre",
+      "usageFr": "Pour répondre : remplace دوشنبه par le jour voulu."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "a1-07-ex1",
+      "type": "match",
+      "promptFr": "Associe chaque jour à sa traduction.",
+      "pairs": [
+        {
+          "vocabId": "shanbe",
+          "with": "fr"
+        },
+        {
+          "vocabId": "yekshanbe",
+          "with": "fr"
+        },
+        {
+          "vocabId": "doshanbe",
+          "with": "fr"
+        },
+        {
+          "vocabId": "jome",
+          "with": "fr"
+        }
+      ]
+    },
+    {
+      "id": "a1-07-ex2",
+      "type": "mcq",
+      "direction": "fr-to-fa",
+      "promptFr": "Quel est le premier jour de la semaine en Iran ?",
+      "options": [
+        "jome",
+        "shanbe",
+        "doshanbe"
+      ],
+      "answer": "shanbe"
+    },
+    {
+      "id": "a1-07-ex3",
+      "type": "mcq",
+      "direction": "fa-to-fr",
+      "promptFr": "Aide-toi du chiffre : quel est ce jour ?",
+      "options": [
+        "seshanbe",
+        "chaharshanbe",
+        "panjshanbe"
+      ],
+      "answer": "chaharshanbe"
+    },
+    {
+      "id": "a1-07-ex4",
+      "type": "match",
+      "promptFr": "Associe chaque mot à sa traduction.",
+      "pairs": [
+        {
+          "vocabId": "seshanbe",
+          "with": "fr"
+        },
+        {
+          "vocabId": "panjshanbe",
+          "with": "fr"
+        },
+        {
+          "vocabId": "hafte",
+          "with": "fr"
+        },
+        {
+          "vocabId": "emruz",
+          "with": "fr"
+        }
+      ]
+    },
+    {
+      "id": "a1-07-ex5",
+      "type": "mcq",
+      "direction": "fr-to-fa",
+      "promptFr": "Tu ne sais plus quel jour on est. Que demandes-tu ?",
+      "options": [
+        "emruz-doshanbe-ast",
+        "emruz-che-ruzi-ast"
+      ],
+      "answer": "emruz-che-ruzi-ast"
+    },
+    {
+      "id": "a1-07-ex6",
+      "type": "typing",
+      "promptFr": "Écris « samedi » en persan.",
+      "answer": "شنبه",
+      "vocabId": "shanbe"
+    }
+  ]
+}
