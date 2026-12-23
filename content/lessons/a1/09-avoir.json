@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schemas/lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "a1-09-avoir",
+  "level": "A1",
+  "order": 9,
+  "title": { "fr": "Le verbe « avoir »", "fa": "داشتن" },
+  "descriptionFr": "Conjuguer « avoir » au présent, et dire ce que l'on a ou n'a pas.",
+  "estimatedMinutes": 10,
+  "prerequisites": ["a1-08-etre"],
+  "objectivesFr": [
+    "Conjuguer « avoir » au présent",
+    "Retrouver les mêmes terminaisons que pour « être »",
+    "Demander à quelqu'un s'il a quelque chose, et dire que l'on n'a pas"
+  ],
+  "vocabulary": [
+    { "id": "dashtan", "fa": "داشتن", "faVowelled": "داشتَن", "translit": "dâchtan", "romanization": "dāštan", "fr": "avoir", "noteFr": "C'est l'infinitif. Au présent, toutes les formes commencent par دار (dâr)." },
+    { "id": "man-daram", "fa": "من دارم", "faVowelled": "مَن دارَم", "translit": "man dâram", "romanization": "man dāram", "fr": "j'ai", "noteFr": "Même terminaison que dans هستم (hastam), « je suis » : -am indique « je »." },
+    { "id": "to-dari", "fa": "تو داری", "faVowelled": "تو داری", "translit": "to dâri", "romanization": "to dāri", "fr": "tu as", "register": "familier", "usageFr": "Avec un ami, un enfant, un proche." },
+    { "id": "u-darad", "fa": "او دارد", "faVowelled": "او دارَد", "translit": "ou dârad", "romanization": "u dārad", "fr": "il a / elle a", "noteFr": "À l'oral, دارد devient داره (dâre)." },
+    { "id": "ma-darim", "fa": "ما داریم", "faVowelled": "ما داریم", "translit": "mâ dârim", "romanization": "mā dārim", "fr": "nous avons" },
+    { "id": "shoma-darid", "fa": "شما دارید", "faVowelled": "شُما دارید", "translit": "chomâ dârid", "romanization": "šomā dārid", "fr": "vous avez", "noteFr": "Pour plusieurs personnes, ou une seule que l'on vouvoie." },
+    { "id": "anha-darand", "fa": "آن‌ها دارند", "faVowelled": "آن‌ها دارَند", "translit": "ânhâ dârand", "romanization": "ānhā dārand", "fr": "ils ont / elles ont", "noteFr": "À l'oral, le d final tombe souvent : « dâran »." },
+    { "id": "khahar-dari", "fa": "خواهر داری؟", "faVowelled": "خواهَر داری؟", "translit": "khâhar dâri ?", "romanization": "xāhar dāri?", "fr": "Tu as une sœur ?", "register": "familier", "usageFr": "Avec quelqu'un que tu tutoies. Poliment : خواهر دارید؟ (khâhar dârid ?).", "noteFr": "Pas d'article ici : le nom seul suffit." },
+    { "id": "vaght-nadaram", "fa": "وقت ندارم.", "faVowelled": "وَقت نَدارَم.", "translit": "vaght nadâram.", "romanization": "vaqt nadāram.", "fr": "Je n'ai pas le temps.", "register": "neutre", "noteFr": "وقت (vaght), « temps ». Pour la négation, on ajoute نـ (na-) devant le verbe : دارم (dâram) devient ندارم (nadâram)." }
+  ],
+  "exercises": [
+    { "id": "a1-09-ex1", "type": "match", "promptFr": "Associe chaque forme à sa traduction.", "pairs": [
+      { "vocabId": "man-daram", "with": "fr" },
+      { "vocabId": "to-dari", "with": "fr" },
+      { "vocabId": "u-darad", "with": "fr" },
+      { "vocabId": "anha-darand", "with": "fr" }
+    ] },
+    { "id": "a1-09-ex2", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Comment dit-on « vous avez » ?", "options": ["ma-darim", "shoma-darid", "to-dari"], "answer": "shoma-darid" },
+    { "id": "a1-09-ex3", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Aide-toi de la terminaison : qui possède quelque chose ?", "options": ["ma-darim", "man-daram", "u-darad"], "answer": "ma-darim" },
+    { "id": "a1-09-ex4", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Un ami te propose de sortir, mais tu es trop occupé(e). Que dis-tu ?", "options": ["khahar-dari", "vaght-nadaram", "man-daram"], "answer": "vaght-nadaram" },
+    { "id": "a1-09-ex5", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Que te demande-t-on ?", "options": ["khahar-dari", "vaght-nadaram", "to-dari"], "answer": "khahar-dari" },
+    { "id": "a1-09-ex6", "type": "typing", "promptFr": "Écris « j'ai » en persan.", "answer": "من دارم", "acceptedAnswers": ["دارم"], "vocabId": "man-daram" }
+  ]
+}
