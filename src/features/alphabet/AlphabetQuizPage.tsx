@@ -2,7 +2,7 @@
  * Quiz de l'alphabet : reconnaître une lettre dans ses différentes formes.
  * On s'entraîne sur les lettres déjà découvertes ou sur tout l'alphabet.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -10,33 +10,26 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { AudioButton } from "@/components/persian/AudioButton";
 import { optionClass } from "@/features/exercises/types";
 import { letters } from "@/lib/content";
+import { clearSession, loadSession, saveSession } from "@/lib/session";
 import type { Letter } from "@/schemas/content";
 import { useProgress } from "@/stores/progress";
 import { useSettings } from "@/stores/settings";
-import { buildQuiz, distinctForms, OPTION_COUNT, positionLabel, QUIZ_LENGTH, type QuizQuestion } from "./quiz";
+import { buildQuiz, distinctForms, OPTION_COUNT, positionLabel, QUIZ_LENGTH, restoreQuiz, serializeQuiz, type QuizQuestion, type QuizState } from "./quiz";
 
 export function AlphabetQuizPage() {
   const seenIds = useProgress((s) => s.lettersSeen);
   const recordActivity = useProgress((s) => s.recordActivity);
-  const [pool, setPool] = useState<readonly Letter[]>([]);
-  const [questions, setQuestions] = useState<readonly QuizQuestion[]>([]);
-  const [pos, setPos] = useState(0);
-  /** une entrée par erreur : une lettre peut y figurer deux fois */
-  const [missed, setMissed] = useState<readonly Letter[]>([]);
+  const [quiz, setQuiz] = useState<QuizState | null>(() => restoreQuiz(loadSession("session", "quiz"), letters));
 
-  const start = (letterPool: readonly Letter[]) => {
-    setPool(letterPool);
-    setQuestions(buildQuiz(letterPool));
-    setPos(0);
-    setMissed([]);
-  };
+  useEffect(() => {
+    if (quiz) saveSession("session", "quiz", serializeQuiz(quiz));
+  }, [quiz]);
+  // Quitter la page abandonne le quiz ; la recharger (pas de démontage) le conserve.
+  useEffect(() => () => clearSession("session", "quiz"), []);
 
-  const next = () => {
-    if (pos + 1 === questions.length) recordActivity();
-    setPos(pos + 1);
-  };
+  const start = (pool: readonly Letter[]) => setQuiz({ pool, questions: buildQuiz(pool), pos: 0, missed: [] });
 
-  if (questions.length === 0) {
+  if (!quiz) {
     const seen = letters.filter((l) => seenIds.includes(l.id));
     const canUseSeen = seen.length >= OPTION_COUNT;
     return (
@@ -59,9 +52,19 @@ export function AlphabetQuizPage() {
     );
   }
 
+  const { pool, questions, pos, missed } = quiz;
+  const next = () => {
+    if (pos + 1 === questions.length) recordActivity();
+    setQuiz({ ...quiz, pos: pos + 1 });
+  };
+  // Une question refaite après un rechargement ne compte qu'une erreur.
+  const miss = () => {
+    if (!missed.includes(pos)) setQuiz({ ...quiz, missed: [...missed, pos] });
+  };
+
   const question = questions[pos];
   if (!question) {
-    return <Results total={questions.length} missed={missed} onRestart={() => start(pool)} />;
+    return <Results total={questions.length} missed={missed.map((i) => questions[i]!.letter)} onRestart={() => start(pool)} />;
   }
 
   return (
@@ -74,7 +77,7 @@ export function AlphabetQuizPage() {
       <Question
         key={pos}
         question={question}
-        onMiss={() => setMissed((m) => [...m, question.letter])}
+        onMiss={miss}
         onNext={next}
       />
     </div>

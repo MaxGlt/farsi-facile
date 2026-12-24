@@ -5,9 +5,10 @@
  *      de file (une fois), pour finir sur une réussite ;
  *   3. « Bravo » : score, mots ajoutés à la révision.
  * Le score ne tient compte que du PREMIER essai de chaque exercice.
+ * L'avancement est enregistré (lessonSession.ts) : on reprend où l'on s'était arrêté.
  */
-import { useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { AudioButton } from "@/components/persian/AudioButton";
@@ -18,11 +19,13 @@ import { ExerciseRenderer } from "@/features/exercises/ExerciseRenderer";
 import type { ExerciseResult } from "@/features/exercises/types";
 import { anecdotesForVocab, getLesson } from "@/lib/content";
 import { pick } from "@/lib/random";
-import type { Exercise, Lesson, VocabItem } from "@/schemas/content";
+import { loadSession, saveSession } from "@/lib/session";
+import type { Lesson, VocabItem } from "@/schemas/content";
 import { useProgress } from "@/stores/progress";
 import { useSrs } from "@/stores/srs";
 import { Icon } from "@/components/ui/Icon";
 import { AnecdoteCard } from "@/components/AnecdoteCard";
+import { currentStep, newSession, restoreSession, type LessonSession, type Step } from "./lessonSession";
 
 const PRAISE = ["Bravo !", "Excellent !", "Parfait !", "آفرین ! (âfarin, bravo !)", "Très bien !"];
 const SOFT_MISS = ["Presque !", "Pas tout à fait.", "On y est presque !"];
@@ -42,43 +45,61 @@ export function LessonPlayer() {
   return <LessonRun key={lesson.id} lesson={lesson} />;
 }
 
-type Phase = "learn" | "practice" | "done";
-
 function LessonRun({ lesson }: { lesson: Lesson }) {
   const navigate = useNavigate();
   const completeLesson = useProgress((s) => s.completeLesson);
   const addCards = useSrs((s) => s.addCards);
   const vocab = useMemo(() => new Map(lesson.vocabulary.map((v) => [v.id, v])), [lesson]);
+  const exercises = useMemo(() => new Map(lesson.exercises.map((e) => [e.id, e])), [lesson]);
 
-  const [phase, setPhase] = useState<Phase>("learn");
-  const [cardIndex, setCardIndex] = useState(0);
-  const [queue, setQueue] = useState<Exercise[]>(lesson.exercises);
-  const [pos, setPos] = useState(0);
+  // L'étape est dans l'adresse : recharger la garde, et « retour » revient au mot précédent.
+  const [params, setParams] = useSearchParams();
+  const param = params.get("etape");
+  const [session, setSession] = useState<LessonSession>(() => restoreSession(loadSession("local", lesson.id), lesson));
   const [feedback, setFeedback] = useState<(ExerciseResult & { message: string }) | null>(null);
-  const [firstTry, setFirstTry] = useState<Record<string, boolean>>({});
-  const [score, setScore] = useState(0);
+  /** exercice affiché ; `session.pos` peut avoir un temps d'avance (voir handleResult) */
+  const [pos, setPos] = useState(session.pos);
+
+  const step = currentStep(param, session, lesson);
+  const { queue } = session;
+  const exercise = exercises.get(queue[pos]!)!;
+
+  const goTo = (next: Step, replace = false) => setParams({ etape: String(next) }, { replace });
+
+  useEffect(() => {
+    if (param !== String(step)) goTo(step, true);
+    // On n'enregistre que l'étape réellement affichée par l'adresse, pas une étape de repli.
+    else saveSession("local", lesson.id, { ...session, step });
+  }, [lesson.id, param, session, step]);
 
   const totalSteps = lesson.vocabulary.length + queue.length;
-  const doneSteps = phase === "learn" ? cardIndex : phase === "practice" ? lesson.vocabulary.length + pos : totalSteps;
+  const doneSteps = typeof step === "number" ? step - 1 : step === "exercices" ? lesson.vocabulary.length + pos : totalSteps;
 
   const handleResult = (r: ExerciseResult) => {
-    const ex = queue[pos]!;
-    const isFirstAttempt = !(ex.id in firstTry);
-    if (isFirstAttempt && !r.skipped) setFirstTry((f) => ({ ...f, [ex.id]: r.correct }));
+    const isFirstAttempt = !(exercise.id in session.firstTry);
     // Une erreur au premier essai : l'exercice revient en fin de leçon.
-    if (!r.correct && !r.skipped && isFirstAttempt) setQueue((q) => [...q, ex]);
+    const nextQueue = !r.correct && !r.skipped && isFirstAttempt ? [...queue, exercise.id] : queue;
+    setSession({
+      ...session,
+      queue: nextQueue,
+      firstTry: isFirstAttempt && !r.skipped ? { ...session.firstTry, [exercise.id]: r.correct } : session.firstTry,
+      // Exercice répondu : si l'on recharge maintenant, on reprend au suivant.
+      pos: Math.min(pos + 1, nextQueue.length - 1),
+    });
     setFeedback({ ...r, message: r.skipped ? "Exercice passé." : r.correct ? pick(PRAISE) : pick(SOFT_MISS) });
   };
 
   const next = () => {
     setFeedback(null);
     if (pos + 1 < queue.length) return setPos(pos + 1);
-    const tries = Object.values(firstTry);
-    const s = tries.length ? Math.round((100 * tries.filter(Boolean).length) / tries.length) : 100;
-    setScore(s);
-    completeLesson(lesson.id, s);
+    const tries = Object.values(session.firstTry);
+    const score = tries.length ? Math.round((100 * tries.filter(Boolean).length) / tries.length) : 100;
+    completeLesson(lesson.id, score);
     addCards(lesson.vocabulary.map((v) => v.id));
-    setPhase("done");
+    // Exercices remis à zéro : on peut les refaire en revenant en arrière.
+    setSession({ ...newSession(lesson), score });
+    setPos(0);
+    goTo("bilan", true);
   };
 
   return (
@@ -90,25 +111,25 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
         <ProgressBar value={doneSteps} max={totalSteps} label="Avancement dans la leçon" />
       </header>
 
-      {phase === "learn" && (
+      {typeof step === "number" && (
         <LearnStep
           lesson={lesson}
-          item={lesson.vocabulary[cardIndex]!}
-          index={cardIndex}
-          onPrev={() => setCardIndex((i) => Math.max(0, i - 1))}
-          onNext={() => (cardIndex + 1 < lesson.vocabulary.length ? setCardIndex(cardIndex + 1) : setPhase("practice"))}
+          item={lesson.vocabulary[step - 1]!}
+          index={step - 1}
+          onPrev={() => goTo(Math.max(1, step - 1), true)}
+          onNext={() => goTo(step < lesson.vocabulary.length ? step + 1 : "exercices")}
         />
       )}
 
-      {phase === "practice" && (
-        <ExerciseRenderer key={`${pos}-${queue[pos]!.id}`} exercise={queue[pos]!} vocab={vocab} locked={feedback !== null} onResult={handleResult} />
+      {step === "exercices" && (
+        <ExerciseRenderer key={`${pos}-${exercise.id}`} exercise={exercise} vocab={vocab} locked={feedback !== null} onResult={handleResult} />
       )}
 
-      {phase === "done" && (
+      {step === "bilan" && (
         <section className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
           <p lang="fa" dir="rtl" className="fa text-5xl font-bold text-brand-700">آفرین!</p>
           <h1 className="text-3xl font-bold">Leçon terminée</h1>
-          <p className="text-lg">Bonnes réponses du premier coup : <strong>{score} %</strong></p>
+          <p className="text-lg">Bonnes réponses du premier coup : <strong>{session.score} %</strong></p>
           <p className="text-stone-700">
             {lesson.vocabulary.length} mots et expressions ajoutés à ta révision. On se revoit demain pour les réviser !
           </p>
@@ -119,7 +140,7 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
         </section>
       )}
 
-      {feedback && (
+      {feedback && step === "exercices" && (
         <div
           role="status"
           className={`fixed inset-x-0 bottom-0 z-40 border-t-4 p-4 ${feedback.correct ? "border-green-700 bg-green-50" : "border-amber-600 bg-amber-50"}`}
