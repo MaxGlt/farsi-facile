@@ -35,6 +35,6 @@
     { "id": "a1-09-ex3", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Aide-toi de la terminaison : qui possède quelque chose ?", "options": ["ma-darim", "man-daram", "u-darad"], "answer": "ma-darim" },
     { "id": "a1-09-ex4", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Un ami te propose de sortir, mais tu es trop occupé(e). Que dis-tu ?", "options": ["khahar-dari", "vaght-nadaram", "man-daram"], "answer": "vaght-nadaram" },
     { "id": "a1-09-ex5", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Que te demande-t-on ?", "options": ["khahar-dari", "vaght-nadaram", "to-dari"], "answer": "khahar-dari" },
-    { "id": "a1-09-ex6", "type": "typing", "promptFr": "Écris « j'ai » en persan.", "answer": "من دارم", "acceptedAnswers": ["دارم"], "vocabId": "man-daram" }
+    { "id": "a1-09-ex6", "type": "typing", "promptFr": "Écris « j'ai » en persan.", "answer": "من دارم", "acceptedAnswers": ["دارم", "dâram"], "vocabId": "man-daram" }
   ]
 }

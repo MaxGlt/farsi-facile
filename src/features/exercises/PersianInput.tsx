@@ -1,10 +1,16 @@
 /**
- * Champ de saisie persan + clavier virtuel.
- * L'utilisateur peut aussi taper avec son clavier physique (persan ou arabe) :
- * la correction normalise les deux (voir lib/persian.ts).
+ * Champ de saisie + clavier virtuel, en alphabet persan ou en lettres françaises.
+ * L'utilisateur peut aussi taper avec le clavier de son appareil : la correction
+ * accepte le persan, l'arabe et la translittération (voir checkAnswer.ts).
  */
 import { useId, useRef, useState } from "react";
+import { useSettings, type KeyboardMode } from "@/stores/settings";
 import { VirtualKeyboard } from "./VirtualKeyboard";
+
+const MODES: ReadonlyArray<{ value: KeyboardMode; label: string }> = [
+  { value: "fa", label: "Alphabet persan" },
+  { value: "latin", label: "Lettres françaises" },
+];
 
 export function PersianInput({ value, onChange, onSubmit, disabled, label }: {
   value: string;
@@ -17,6 +23,26 @@ export function PersianInput({ value, onChange, onSubmit, disabled, label }: {
   const id = useId();
   // Sur mobile, le clavier virtuel est affiché par défaut (le clavier système est rarement en persan).
   const [showKeyboard, setShowKeyboard] = useState(true);
+  const mode = useSettings((s) => s.keyboardMode);
+  const update = useSettings((s) => s.update);
+  const persian = mode === "fa";
+
+  const changeMode = (next: KeyboardMode) => {
+    if (next === mode) return;
+    onChange(""); // on ne mélange pas les deux alphabets dans une réponse
+    update({ keyboardMode: next });
+  };
+
+  const toggleKeyboard = () => {
+    const show = !showKeyboard;
+    setShowKeyboard(show);
+    // Le clavier du téléphone ne s'ouvre que si le champ REPREND le focus, avec le bon inputMode.
+    const el = ref.current;
+    if (!el) return;
+    el.inputMode = show ? "none" : "text";
+    el.blur();
+    el.focus();
+  };
 
   /** Insère le texte à la position du curseur, pas seulement à la fin. */
   const insert = (text: string) => {
@@ -43,12 +69,27 @@ export function PersianInput({ value, onChange, onSubmit, disabled, label }: {
 
   return (
     <div className="flex flex-col gap-3">
+      <div role="group" aria-label="Écrire avec" className="grid grid-cols-2 gap-1 rounded-xl bg-stone-200 p-1">
+        {MODES.map((m) => (
+          <button
+            key={m.value}
+            type="button"
+            aria-pressed={mode === m.value}
+            disabled={disabled}
+            onClick={() => changeMode(m.value)}
+            className={`min-h-11 rounded-lg px-2 text-sm font-semibold transition-colors ${mode === m.value ? "bg-brand-700 text-white" : "text-stone-700 hover:bg-stone-100"}`}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
       <label htmlFor={id} className="sr-only">{label}</label>
       <input
         ref={ref}
         id={id}
-        lang="fa"
-        dir="rtl"
+        lang={persian ? "fa" : "fa-Latn"}
+        dir={persian ? "rtl" : "ltr"}
+        autoCapitalize="none"
         autoComplete="off"
         autoCorrect="off"
         spellCheck={false}
@@ -57,12 +98,19 @@ export function PersianInput({ value, onChange, onSubmit, disabled, label }: {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && onSubmit()}
-        className="fa w-full rounded-xl border-2 border-stone-300 bg-white px-4 py-2 text-3xl focus:border-brand-600 disabled:bg-stone-100"
+        className={`h-16 w-full rounded-xl border-2 border-stone-300 bg-white px-4 focus:border-brand-600 disabled:bg-stone-100 ${persian ? "fa text-3xl !leading-normal" : "text-2xl"}`}
       />
-      <button type="button" className="self-start text-sm font-medium text-brand-800 underline" onClick={() => setShowKeyboard((v) => !v)}>
-        {showKeyboard ? "Utiliser mon propre clavier" : "Afficher le clavier persan"}
-      </button>
-      {showKeyboard && !disabled && <VirtualKeyboard onKey={insert} onBackspace={backspace} />}
+      {!persian && (
+        <p className="text-sm text-stone-700">
+          Écris comme tu prononces. Les accents sont facultatifs, et « ch » ou « sh » conviennent.
+        </p>
+      )}
+      {showKeyboard && !disabled && <VirtualKeyboard mode={mode} onKey={insert} onBackspace={backspace} />}
+      {!disabled && (
+        <button type="button" className="min-h-11 self-center text-sm font-medium text-brand-800 underline" onClick={toggleKeyboard}>
+          {showKeyboard ? "Utiliser le clavier de mon appareil" : "Afficher le clavier du site"}
+        </button>
+      )}
     </div>
   );
 }

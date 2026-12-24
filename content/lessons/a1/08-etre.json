@@ -35,6 +35,6 @@
     { "id": "a1-08-ex3", "type": "mcq", "direction": "fa-to-fr", "promptFr": "De qui parle-t-on ?", "options": ["anha-hastand", "u-ast", "shoma-hastid"], "answer": "anha-hastand" },
     { "id": "a1-08-ex4", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Tu veux savoir si une personne que tu vouvoies vient d'Iran. Que lui demandes-tu ?", "options": ["shoma-irani-hastid", "u-daneshju-nist", "shoma-hastid"], "answer": "shoma-irani-hastid" },
     { "id": "a1-08-ex5", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Que veut dire cette phrase ?", "options": ["u-daneshju-nist", "shoma-irani-hastid", "u-ast"], "answer": "u-daneshju-nist" },
-    { "id": "a1-08-ex6", "type": "typing", "promptFr": "Écris « je suis » en persan.", "answer": "من هستم", "acceptedAnswers": ["هستم"], "vocabId": "man-hastam" }
+    { "id": "a1-08-ex6", "type": "typing", "promptFr": "Écris « je suis » en persan.", "answer": "من هستم", "acceptedAnswers": ["هستم", "hastam"], "vocabId": "man-hastam" }
   ]
 }
