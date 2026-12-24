@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "a1-10-nombres-11-20",
+  "level": "A1",
+  "order": 10,
+  "title": { "fr": "Les nombres de 11 à 20", "fa": "یازده تا بیست" },
+  "descriptionFr": "Compter de 11 à 20 et lire ces nombres en chiffres persans.",
+  "estimatedMinutes": 10,
+  "prerequisites": ["a1-09-avoir"],
+  "objectivesFr": [
+    "Compter de 11 à 20",
+    "Repérer ده (dah, dix) à la fin des nombres de 11 à 19",
+    "Lire un nombre à deux chiffres, de ۱۱ à ۲۰"
+  ],
+  "vocabulary": [
+    { "id": "yazdah", "fa": "یازده", "faVowelled": "یازدَه", "translit": "yâzdah", "romanization": "yāzdah", "fr": "onze (۱۱)", "noteFr": "De 11 à 19, tous les nombres se terminent par ده (dah), « dix »." },
+    { "id": "davazdah", "fa": "دوازده", "faVowelled": "دَوازدَه", "translit": "davâzdah", "romanization": "davāzdah", "fr": "douze (۱۲)", "noteFr": "Un nombre s'écrit de gauche à droite, comme en français, même au milieu d'un texte persan : ۱۲, c'est 1 puis 2." },
+    { "id": "sizdah", "fa": "سیزده", "faVowelled": "سیزدَه", "translit": "sizdah", "romanization": "sizdah", "fr": "treize (۱۳)" },
+    { "id": "chahardah", "fa": "چهارده", "faVowelled": "چَهاردَه", "translit": "tchahârdah", "romanization": "čahārdah", "fr": "quatorze (۱۴)", "noteFr": "C'est چهار (tchahâr), « quatre », suivi de ده (dah), « dix »." },
+    { "id": "panzdah", "fa": "پانزده", "faVowelled": "پانزدَه", "translit": "pânzdah", "romanization": "pānzdah", "fr": "quinze (۱۵)", "noteFr": "À l'oral, on entend souvent « pounzdah »." },
+    { "id": "shanzdah", "fa": "شانزده", "faVowelled": "شانزدَه", "translit": "chânzdah", "romanization": "šānzdah", "fr": "seize (۱۶)", "noteFr": "À l'oral, on entend souvent « chounzdah »." },
+    { "id": "hefdah", "fa": "هفده", "faVowelled": "هِفدَه", "translit": "hefdah", "romanization": "hefdah", "fr": "dix-sept (۱۷)", "noteFr": "هفت (haft), « sept », perd son t et change de voyelle : hef-dah." },
+    { "id": "hejdah", "fa": "هجده", "faVowelled": "هِجدَه", "translit": "hedjdah", "romanization": "heǰdah", "fr": "dix-huit (۱۸)", "noteFr": "À ne pas confondre avec هفده (hefdah), « dix-sept » : une seule lettre change, ج (dj) au lieu de ف (f)." },
+    { "id": "nuzdah", "fa": "نوزده", "faVowelled": "نوزدَه", "translit": "nouzdah", "romanization": "nuzdah", "fr": "dix-neuf (۱۹)" },
+    { "id": "bist", "fa": "بیست", "faVowelled": "بیست", "translit": "bist", "romanization": "bist", "fr": "vingt (۲۰)" }
+  ],
+  "exercises": [
+    { "id": "a1-10-ex1", "type": "match", "promptFr": "Associe chaque nombre à sa traduction.", "pairs": [
+      { "vocabId": "yazdah", "with": "fr" },
+      { "vocabId": "davazdah", "with": "fr" },
+      { "vocabId": "chahardah", "with": "fr" },
+      { "vocabId": "bist", "with": "fr" }
+    ] },
+    { "id": "a1-10-ex2", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Comment dit-on « quinze » ?", "options": ["shanzdah", "panzdah", "sizdah"], "answer": "panzdah" },
+    { "id": "a1-10-ex3", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Quel est ce nombre ?", "options": ["hefdah", "hejdah", "nuzdah"], "answer": "hejdah" },
+    { "id": "a1-10-ex4", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Sur une porte, tu lis le numéro ۱۷ (les chiffres yek et haft). Comment se dit ce nombre ?", "options": ["hejdah", "yazdah", "hefdah"], "answer": "hefdah" },
+    { "id": "a1-10-ex5", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Quel nombre vient juste avant بیست (bist) ?", "options": ["nuzdah", "davazdah", "shanzdah"], "answer": "nuzdah" },
+    { "id": "a1-10-ex6", "type": "typing", "promptFr": "Écris « vingt » en persan.", "answer": "بیست", "vocabId": "bist" }
+  ]
+}

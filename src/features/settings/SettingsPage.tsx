@@ -4,6 +4,7 @@ import { PersianText } from "@/components/persian/PersianText";
 import { vocabById } from "@/lib/content";
 import { clearAllAppData } from "@/lib/storage";
 import { useSettings, type TranslitStyle } from "@/stores/settings";
+import { BackupPanel } from "./BackupPanel";
 
 const STYLES: ReadonlyArray<{ value: TranslitStyle; label: string; example: string }> = [
   { value: "fr", label: "Francisée", example: "khodâhâfez, chab, tchây" },
@@ -54,6 +55,7 @@ export function SettingsPage() {
         <p className="text-sm text-stone-700">
           Ta progression est enregistrée uniquement sur cet appareil, dans ce navigateur. Rien n'est envoyé à un serveur.
         </p>
+        <BackupPanel />
         <Button variant="danger" onClick={reset} className="self-start">Réinitialiser ma progression</Button>
       </section>
 
