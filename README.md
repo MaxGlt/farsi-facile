@@ -8,7 +8,7 @@ Site gratuit et open source pour apprendre le persan (farsi), pour les francopho
 - **Leçons A1** : vocabulaire avec persan, translittération et traduction, que l'on peut afficher ou masquer.
 - **Exercices** : QCM, association mot/image, écriture au clavier virtuel (alphabet persan ou lettres françaises), écoute.
 - **Révision espacée** (algorithme SM-2) des mots appris : persan → français, français → persan ou à l'écoute.
-- **Progression** : série de jours, mots appris, leçons terminées. Une leçon commencée reprend où l'on s'était arrêté. Tout est stocké uniquement dans le navigateur.
+- **Progression** : série de jours, mots appris, leçons terminées. Une leçon commencée reprend où l'on s'était arrêté. Tout est stocké uniquement dans le navigateur ; on peut l'exporter dans un fichier et l'importer sur un autre appareil.
 
 ## Installation
 
@@ -69,10 +69,10 @@ Voir [docs/CONTRIBUER.md](docs/CONTRIBUER.md) pour écrire une leçon (aucune co
 ## Feuille de route
 
 **v0.2 : compléter l'A1**
-- Leçons faites : salutations, chiffres, couleurs, se présenter, la famille, la nourriture, les jours, « être », « avoir ».
-- Audio des leçons « Les jours de la semaine », « être » et « avoir », à générer avec `scripts/generate-audio.py` ou à enregistrer.
+- Leçons faites : salutations, chiffres, couleurs, se présenter, la famille, la nourriture, les jours, « être », « avoir », les nombres jusqu'à 100 et l'âge.
+- Audio des leçons 7 à 11 (jours, « être », « avoir », nombres de 11 à 100), à générer avec `scripts/generate-audio.py` ou à enregistrer.
 - Remplacer la voix de synthèse par des enregistrements de locuteurs natifs (appel à contributions), en commençant par les noms de lettres.
-- Chiffres persans (۱۲۳) dans les exercices de nombres.
+- Chiffres persans (۱۲۳) : exercices dédiés pour lire et écrire un nombre (les leçons 10 et 11 les utilisent dans quelques QCM).
 
 **Rubrique Histoire**
 - Frise en courts chapitres, des Mèdes au persan d'aujourd'hui, avec sources obligatoires comme pour les anecdotes.
@@ -90,7 +90,7 @@ Voir [docs/CONTRIBUER.md](docs/CONTRIBUER.md) pour écrire une leçon (aucune co
 
 **v0.5 : comptes utilisateurs (optionnels)**
 - Synchronisation multi-appareils via un backend gratuit (Supabase ou PocketBase auto-hébergé), avec un adaptateur `StateStorage` à la place de localStorage.
-- Export et import de la progression en JSON, utilisable même sans compte.
+- Fait : export et import de la progression en JSON (Réglages), sans compte.
 - Le site reste utilisable sans compte.
 
 **En continu**
