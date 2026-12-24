@@ -4,6 +4,8 @@ export interface ExerciseResult {
   correct: boolean;
   /** exercice impossible (ex. audio indisponible) : non compté dans le score */
   skipped?: boolean;
+  /** réponse écrite en lettres latines : on montre aussi l'écriture persane */
+  latin?: boolean;
   /** réponse attendue, montrée en cas d'erreur */
   expected?: Word | string;
 }

@@ -6,7 +6,7 @@ Site gratuit et open source pour apprendre le persan (farsi), pour les francopho
 
 - **Alphabet** : les 32 lettres, leurs 4 formes, leur son et des mots d'exemple, avec un quiz pour les reconnaître.
 - **Leçons A1** : vocabulaire avec persan, translittération et traduction, que l'on peut afficher ou masquer.
-- **Exercices** : QCM, association mot/image, écriture au clavier persan virtuel, écoute.
+- **Exercices** : QCM, association mot/image, écriture au clavier virtuel (alphabet persan ou lettres françaises), écoute.
 - **Révision espacée** (algorithme SM-2) des mots appris : persan → français, français → persan ou à l'écoute.
 - **Progression** : série de jours, mots appris, leçons terminées. Elle est stockée uniquement dans le navigateur.
 

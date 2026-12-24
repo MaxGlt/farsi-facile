@@ -126,9 +126,9 @@ function LessonRun({ lesson }: { lesson: Lesson }) {
         >
           <div className="mx-auto flex max-w-2xl flex-col gap-3">
             <p className={`text-xl font-bold ${feedback.correct ? "text-green-800" : "text-amber-900"}`}>{feedback.message}</p>
-            {!feedback.correct && feedback.expected && (
+            {(!feedback.correct || feedback.latin) && feedback.expected && (
               <div>
-                <p className="text-sm text-stone-700">La bonne réponse :</p>
+                <p className="text-sm text-stone-700">{feedback.correct ? "En alphabet persan :" : "La bonne réponse :"}</p>
                 {typeof feedback.expected === "string" ? (
                   <p lang="fa" dir="rtl" className="fa text-2xl">{feedback.expected}</p>
                 ) : (

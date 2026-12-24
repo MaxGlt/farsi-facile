@@ -7,9 +7,9 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { AudioButton } from "@/components/persian/AudioButton";
 import { PersianText } from "@/components/persian/PersianText";
-import { isCorrectAnswer } from "@/lib/persian";
 import { shuffle } from "@/lib/random";
 import type { PlayResult } from "@/lib/audio";
+import { checkWritten } from "./checkAnswer";
 import { PersianInput } from "./PersianInput";
 import { WritingHelp } from "./WritingHelp";
 import { optionClass, vocabOf, type ExerciseProps } from "./types";
@@ -23,10 +23,10 @@ export function ListeningExercise({ exercise, vocab, locked, onResult }: Exercis
 
   const check = () => {
     if (locked) return;
-    const correct = exercise.mode === "choose"
-      ? selected === exercise.vocabId
-      : isCorrectAnswer(typed, [target.fa, ...(exercise.acceptedAnswers ?? [])]);
-    onResult({ correct, expected: target });
+    const result = exercise.mode === "choose"
+      ? { correct: selected === exercise.vocabId }
+      : checkWritten(typed, [target.fa, ...(exercise.acceptedAnswers ?? [])], target);
+    onResult({ ...result, expected: target });
   };
 
   const stateOf = (id: string) => {

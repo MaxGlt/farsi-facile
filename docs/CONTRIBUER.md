@@ -65,7 +65,7 @@ Pensez aux débutants qui ne savent pas encore lire :
 
 Les tests vérifient ces deux règles.
 
-Pour `typing` et `transcribe`, inutile de lister les variantes avec ou sans voyelles, avec ي/ك arabes ou avec un espace à la place du demi-espace : la correction les accepte déjà.
+Pour `typing` et `transcribe`, inutile de lister les variantes avec ou sans voyelles, avec ي/ك arabes ou avec un espace à la place du demi-espace : la correction les accepte déjà. L'élève peut aussi répondre en lettres françaises : la correction se fait alors sur `translit`. Si `acceptedAnswers` contient une réponse plus courte, ajoutez aussi sa translittération : `["هستم", "hastam"]`.
 
 ## Pièges du texte persan
 
