@@ -4,7 +4,7 @@
  * Verso : persan, translittération et traduction.
  * L'utilisateur s'auto-évalue ; une carte ratée revient en fin de session.
  */
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
@@ -13,9 +13,11 @@ import { PersianText } from "@/components/persian/PersianText";
 import { RegisterBadge } from "@/components/persian/RegisterBadge";
 import { vocabById } from "@/lib/content";
 import { diffDays, todayISO } from "@/lib/dates";
+import { clearSession, loadSession, saveSession } from "@/lib/session";
 import { useProgress } from "@/stores/progress";
 import { useSettings, type ReviewMode } from "@/stores/settings";
 import { useSrs } from "@/stores/srs";
+import { restoreReview, type ReviewSession } from "./reviewSession";
 import { GRADE_BUTTONS, isDue, type Grade } from "./sm2";
 
 const MODES: ReadonlyArray<{ value: ReviewMode; label: string }> = [
@@ -33,16 +35,22 @@ export function ReviewPage() {
   const today = todayISO();
 
   // File figée au démarrage : noter une carte ne doit pas réordonner la session en cours.
-  const [queue, setQueue] = useState<string[]>(() =>
-    Object.values(cards)
+  // Elle est enregistrée : recharger la page garde l'avancement et les cartes à revoir.
+  const [session, setSession] = useState<ReviewSession>(() => {
+    const saved = restoreReview(loadSession("session", "revision"), today, (id) => id in cards && vocabById.has(id));
+    if (saved) return saved;
+    const due = Object.values(cards)
       .filter((c) => isDue(c, today) && vocabById.has(c.id))
       .sort((a, b) => a.due.localeCompare(b.due))
-      .map((c) => c.id),
-  );
-  const [initialSize] = useState(queue.length);
-  const [pos, setPos] = useState(0);
+      .map((c) => c.id);
+    return { date: today, queue: due, initialSize: due.length, pos: 0, requeued: [] };
+  });
+  const { queue, initialSize, pos, requeued } = session;
   const [revealed, setRevealed] = useState(false);
-  const [requeued, setRequeued] = useState<ReadonlySet<string>>(new Set());
+
+  useEffect(() => saveSession("session", "revision", session), [session]);
+  // Quitter la page termine la session ; la recharger (pas de démontage) la conserve.
+  useEffect(() => () => clearSession("session", "revision"), []);
 
   const all = Object.values(cards);
   if (all.length === 0) {
@@ -72,12 +80,14 @@ export function ReviewPage() {
   const onGrade = (g: Grade) => {
     grade(id, g);
     recordActivity();
-    if (g < 3 && !requeued.has(id)) {
-      setQueue((q) => [...q, id]);
-      setRequeued((r) => new Set(r).add(id));
-    }
+    const again = g < 3 && !requeued.includes(id);
+    setSession({
+      ...session,
+      pos: pos + 1,
+      queue: again ? [...queue, id] : queue,
+      requeued: again ? [...requeued, id] : requeued,
+    });
     setRevealed(false);
-    setPos((p) => p + 1);
   };
 
   return (

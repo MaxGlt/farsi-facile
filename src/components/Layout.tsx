@@ -4,7 +4,7 @@
  * dans l'en-tête à partir de la largeur « md ».
  */
 import { useEffect } from "react";
-import { NavLink, Outlet, useLocation } from "react-router";
+import { NavLink, Outlet, useLocation, useNavigationType } from "react-router";
 import { Icon } from "@/components/ui/Icon";
 
 /** Dépôt du projet : code, contenu pédagogique, signalement d'erreurs. */
@@ -47,9 +47,11 @@ function NavItems({ variant }: { variant: "top" | "bottom" }) {
 
 export function Layout() {
   const { pathname } = useLocation();
-  // À chaque changement de page, on remonte en haut (comportement attendu d'une navigation).
+  const navigationType = useNavigationType();
+  // Nouvelle page : on remonte en haut. Rechargement ou retour arrière (POP) : le navigateur
+  // rétablit lui-même la position de lecture.
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (navigationType !== "POP") window.scrollTo(0, 0);
   }, [pathname]);
 
   return (

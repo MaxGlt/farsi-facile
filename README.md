@@ -8,7 +8,7 @@ Site gratuit et open source pour apprendre le persan (farsi), pour les francopho
 - **Leçons A1** : vocabulaire avec persan, translittération et traduction, que l'on peut afficher ou masquer.
 - **Exercices** : QCM, association mot/image, écriture au clavier virtuel (alphabet persan ou lettres françaises), écoute.
 - **Révision espacée** (algorithme SM-2) des mots appris : persan → français, français → persan ou à l'écoute.
-- **Progression** : série de jours, mots appris, leçons terminées. Elle est stockée uniquement dans le navigateur.
+- **Progression** : série de jours, mots appris, leçons terminées. Une leçon commencée reprend où l'on s'était arrêté. Tout est stocké uniquement dans le navigateur.
 
 ## Installation
 

@@ -5,6 +5,7 @@
  *  - « form » : une lettre est nommée, il faut retrouver sa forme.
  */
 import { pick, shuffle } from "@/lib/random";
+import { isIndex, isRecord, isStringArray } from "@/lib/session";
 import type { Letter, LetterForm } from "@/schemas/content";
 
 export type QuizKind = "name" | "form";
@@ -57,4 +58,45 @@ export function buildQuiz(pool: readonly Letter[], length = QUIZ_LENGTH): QuizQu
     form: pick(distinctForms(letter)),
     options: buildOptions(letter, pool),
   }));
+}
+
+/** Quiz en cours. */
+export interface QuizState {
+  pool: readonly Letter[];
+  questions: readonly QuizQuestion[];
+  pos: number;
+  /** numéros des questions ratées */
+  missed: readonly number[];
+}
+
+/** Version enregistrable : des ids à la place des lettres. */
+export function serializeQuiz(s: QuizState): unknown {
+  return {
+    ...s,
+    pool: s.pool.map((l) => l.id),
+    questions: s.questions.map((q) => ({ ...q, letter: q.letter.id, options: q.options.map((o) => o.id) })),
+  };
+}
+
+/** Relit un quiz enregistré ; null s'il est absent ou ne correspond plus au contenu. */
+export function restoreQuiz(raw: unknown, all: readonly Letter[]): QuizState | null {
+  if (!isRecord(raw) || !isStringArray(raw.pool) || !Array.isArray(raw.questions) || raw.questions.length === 0) return null;
+  const byId = new Map(all.map((l) => [l.id, l]));
+  const lettersOf = (ids: readonly string[]) => ids.flatMap((id) => byId.get(id) ?? []);
+
+  const questions: QuizQuestion[] = [];
+  for (const q of raw.questions as unknown[]) {
+    if (!isRecord(q) || typeof q.letter !== "string" || !isStringArray(q.options)) return null;
+    const letter = byId.get(q.letter);
+    const form = FORM_ORDER.find((f) => f === q.form);
+    const options = lettersOf(q.options);
+    if (!letter || !form || (q.kind !== "name" && q.kind !== "form") || options.length !== q.options.length || !options.includes(letter)) return null;
+    questions.push({ kind: q.kind, letter, form, options });
+  }
+
+  const pool = lettersOf(raw.pool);
+  const { pos, missed } = raw;
+  if (pool.length < OPTION_COUNT || !isIndex(pos, questions.length)) return null;
+  if (!Array.isArray(missed) || !missed.every((m) => isIndex(m, questions.length - 1))) return null;
+  return { pool, questions, pos, missed: missed as number[] };
 }
