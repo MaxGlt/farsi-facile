@@ -19,8 +19,10 @@ const PERSIAN_ROWS: readonly (readonly string[])[] = [
 const LATIN_ROWS: readonly (readonly string[])[] = [
   ["a", "z", "e", "r", "t", "y", "u", "i", "o", "p"],
   ["q", "s", "d", "f", "g", "h", "j", "k", "l", "m"],
-  ["w", "x", "c", "v", "b", "n", "â", "'"],
+  ["w", "x", "c", "v", "b", "n", "'", "-"],
 ];
+/** Lettres accentuées : facultatives pour la correction, mais utiles pour écrire « salâm ». */
+const LATIN_ACCENTS: readonly string[] = ["â", "é", "è", "ê", "ë", "î", "ï", "ô", "û", "ç"];
 
 export function VirtualKeyboard({ mode, onKey, onBackspace }: {
   mode: KeyboardMode;
@@ -41,6 +43,7 @@ export function VirtualKeyboard({ mode, onKey, onBackspace }: {
       dir={persian ? "rtl" : "ltr"}
       className="-mx-2 flex touch-manipulation select-none flex-col gap-2 rounded-2xl bg-stone-200 px-1.5 py-2 sm:mx-0 sm:p-3"
     >
+      {!persian && <Row>{LATIN_ACCENTS.map(letter)}</Row>}
       <Row>{top!.map(letter)}</Row>
       <Row>{middle!.map(letter)}</Row>
       <Row>
