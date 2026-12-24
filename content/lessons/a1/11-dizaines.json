@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "a1-11-dizaines",
+  "level": "A1",
+  "order": 11,
+  "title": { "fr": "Compter jusqu'à 100 et dire son âge", "fa": "سی تا صد" },
+  "descriptionFr": "Les dizaines, les nombres composés comme 21 ou 35, et la question « quel âge as-tu ? ».",
+  "estimatedMinutes": 12,
+  "prerequisites": ["a1-10-nombres-11-20"],
+  "objectivesFr": [
+    "Compter de dix en dix jusqu'à 100",
+    "Former tous les nombres composés avec و (o), « et »",
+    "Demander et dire son âge"
+  ],
+  "vocabulary": [
+    { "id": "si", "fa": "سی", "faVowelled": "سی", "translit": "si", "romanization": "si", "fr": "trente (۳۰)" },
+    { "id": "chehel", "fa": "چهل", "faVowelled": "چِهِل", "translit": "tchehel", "romanization": "čehel", "fr": "quarante (۴۰)", "noteFr": "À l'oral, on entend souvent « tchel »." },
+    { "id": "panjah", "fa": "پنجاه", "faVowelled": "پَنجاه", "translit": "pandjâh", "romanization": "panǰāh", "fr": "cinquante (۵۰)", "noteFr": "On y reconnaît پنج (pandj), « cinq »." },
+    { "id": "shast", "fa": "شصت", "faVowelled": "شَصت", "translit": "chast", "romanization": "šast", "fr": "soixante (۶۰)", "noteFr": "Attention à l'orthographe : le son « s » s'écrit ici avec ص (sâd)." },
+    { "id": "haftad", "fa": "هفتاد", "faVowelled": "هَفتاد", "translit": "haftâd", "romanization": "haftād", "fr": "soixante-dix (۷۰)", "noteFr": "C'est هفت (haft), « sept », suivi de ـاد (-âd). De même, هشت (hacht), « huit », donne هشتاد (hachtâd)." },
+    { "id": "hashtad", "fa": "هشتاد", "faVowelled": "هَشتاد", "translit": "hachtâd", "romanization": "haštād", "fr": "quatre-vingts (۸۰)" },
+    { "id": "navad", "fa": "نود", "faVowelled": "نَوَد", "translit": "navad", "romanization": "navad", "fr": "quatre-vingt-dix (۹۰)" },
+    { "id": "sad", "fa": "صد", "faVowelled": "صَد", "translit": "sad", "romanization": "sad", "fr": "cent (۱۰۰)" },
+    { "id": "bist-o-yek", "fa": "بیست و یک", "faVowelled": "بیست و یِک", "translit": "bist-o yek", "romanization": "bist-o yek", "fr": "vingt et un (۲۱)", "noteFr": "Dizaine + و + unité : la règle est la même jusqu'à 99. Entre deux nombres, و (« et ») se prononce « o » et se lie au mot précédent." },
+    { "id": "chand-sal-dari", "fa": "چند سال داری؟", "faVowelled": "چَند سال داری؟", "translit": "tchand sâl dâri ?", "romanization": "čand sāl dāri?", "fr": "Quel âge as-tu ?", "register": "familier", "usageFr": "Avec quelqu'un que tu tutoies. Poliment : چند سال دارید؟ (tchand sâl dârid ?).", "noteFr": "Mot à mot : « combien d'années as-tu ? ». Comme en français, on utilise « avoir ». À l'oral, on dit souvent چند سالته؟ (tchand sâlete ?)." },
+    { "id": "si-o-panj-sal-daram", "fa": "سی و پنج سال دارم.", "faVowelled": "سی و پَنج سال دارَم.", "translit": "si-o pandj sâl dâram.", "romanization": "si-o panǰ sāl dāram.", "fr": "J'ai trente-cinq ans.", "register": "neutre", "noteFr": "Après un nombre, le nom reste au singulier : سال (sâl), « an »." }
+  ],
+  "exercises": [
+    { "id": "a1-11-ex1", "type": "match", "promptFr": "Associe chaque dizaine à sa traduction.", "pairs": [
+      { "vocabId": "si", "with": "fr" },
+      { "vocabId": "chehel", "with": "fr" },
+      { "vocabId": "panjah", "with": "fr" },
+      { "vocabId": "sad", "with": "fr" }
+    ] },
+    { "id": "a1-11-ex2", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Quel est ce nombre ?", "options": ["haftad", "hashtad", "navad"], "answer": "hashtad" },
+    { "id": "a1-11-ex3", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Comment dit-on « soixante » ?", "options": ["shast", "haftad", "si"], "answer": "shast" },
+    { "id": "a1-11-ex4", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Tu lis ۲۱ (les chiffres do et yek). Comment se dit ce nombre ?", "options": ["si", "bist-o-yek", "navad"], "answer": "bist-o-yek" },
+    { "id": "a1-11-ex5", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Tu veux connaître l'âge d'un camarade. Que lui demandes-tu ?", "options": ["si-o-panj-sal-daram", "bist-o-yek", "chand-sal-dari"], "answer": "chand-sal-dari" },
+    { "id": "a1-11-ex6", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Que te répond-on ?", "options": ["si-o-panj-sal-daram", "chand-sal-dari", "sad"], "answer": "si-o-panj-sal-daram" },
+    { "id": "a1-11-ex7", "type": "typing", "promptFr": "Écris « cent » en persan.", "answer": "صد", "vocabId": "sad" }
+  ]
+}
