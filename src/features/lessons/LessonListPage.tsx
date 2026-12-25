@@ -12,6 +12,9 @@ export function LessonListPage() {
       <div>
         <h1 className="text-3xl font-bold">Leçons</h1>
         <p className="text-stone-700">Niveau A1 : les bases pour te débrouiller dès les premiers échanges.</p>
+        <Link to="/nombres" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-700 px-5 py-2.5 font-semibold text-white hover:bg-brand-800">
+          S'entraîner aux nombres<Icon name="arrowRight" size={18} />
+        </Link>
       </div>
       <ol className="flex flex-col gap-4">
         {lessons.map((lesson) => {
