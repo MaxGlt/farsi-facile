@@ -7,6 +7,7 @@ Site gratuit et open source pour apprendre le persan (farsi), pour les francopho
 - **Alphabet** : les 32 lettres, leurs 4 formes, leur son et des mots d'exemple, avec un quiz pour les reconnaître.
 - **Leçons A1** : vocabulaire avec persan, translittération et traduction, que l'on peut afficher ou masquer.
 - **Exercices** : QCM, association mot/image, écriture au clavier virtuel (alphabet persan ou lettres françaises), écoute.
+- **Nombres** : lire, dire et écrire les nombres de 1 à 100 en chiffres persans (۰ à ۹).
 - **Révision espacée** (algorithme SM-2) des mots appris : persan → français, français → persan ou à l'écoute.
 - **Progression** : série de jours, mots appris, leçons terminées. Une leçon commencée reprend où l'on s'était arrêté. Tout est stocké uniquement dans le navigateur ; on peut l'exporter dans un fichier et l'importer sur un autre appareil.
 
@@ -49,7 +50,7 @@ src/
   lib/                persian.ts (normalisation Unicode), storage, audio, content, dates
   stores/             état persistant (Zustand + localStorage) : réglages, progression, cartes SRS
   components/         UI générique et composants persans (PersianText, AudioButton…)
-  features/           alphabet, lessons, exercises, review (SM-2), progress, settings
+  features/           alphabet, lessons, exercises, numbers, review (SM-2), progress, settings
 tests/              Vitest : contenu + logique
 ```
 
@@ -72,7 +73,7 @@ Voir [docs/CONTRIBUER.md](docs/CONTRIBUER.md) pour écrire une leçon (aucune co
 - Leçons faites : salutations, chiffres, couleurs, se présenter, la famille, la nourriture, les jours, « être », « avoir », les nombres jusqu'à 100 et l'âge.
 - Audio des leçons 7 à 11 (jours, « être », « avoir », nombres de 11 à 100), à générer avec `scripts/generate-audio.py` ou à enregistrer.
 - Remplacer la voix de synthèse par des enregistrements de locuteurs natifs (appel à contributions), en commençant par les noms de lettres.
-- Chiffres persans (۱۲۳) : exercices dédiés pour lire et écrire un nombre (les leçons 10 et 11 les utilisent dans quelques QCM).
+- Fait : exercices dédiés pour lire, dire et écrire un nombre en chiffres persans (page Nombres).
 
 **Rubrique Histoire**
 - Frise en courts chapitres, des Mèdes au persan d'aujourd'hui, avec sources obligatoires comme pour les anecdotes.
