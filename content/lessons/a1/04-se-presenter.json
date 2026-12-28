@@ -201,6 +201,7 @@
       "type": "listening",
       "mode": "transcribe",
       "vocabId": "va-shoma"
-    }
+    },
+    { "id": "a1-04-ex8", "type": "order", "promptFr": "Remets les mots dans l'ordre : « Je suis étudiant(e). »", "vocabId": "man-daneshju-hastam" }
   ]
 }

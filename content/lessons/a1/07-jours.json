@@ -209,6 +209,7 @@
       "promptFr": "Écris « samedi » en persan.",
       "answer": "شنبه",
       "vocabId": "shanbe"
-    }
+    },
+    { "id": "a1-07-ex7", "type": "order", "promptFr": "Remets les mots dans l'ordre : « Aujourd'hui, c'est lundi. »", "vocabId": "emruz-doshanbe-ast" }
   ]
 }

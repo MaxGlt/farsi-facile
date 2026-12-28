@@ -182,6 +182,7 @@
       "type": "listening",
       "mode": "transcribe",
       "vocabId": "pedar"
-    }
+    },
+    { "id": "a1-05-ex7", "type": "order", "promptFr": "Remets les mots dans l'ordre : « J'ai un frère. »", "vocabId": "man-yek-baradar-daram" }
   ]
 }

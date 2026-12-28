@@ -360,6 +360,34 @@
               "mode",
               "vocabId"
             ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "type": {
+                "type": "string",
+                "const": "order"
+              },
+              "promptFr": {
+                "type": "string",
+                "minLength": 1
+              },
+              "vocabId": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "description": "Phrase du vocabulaire à reconstituer (3 mots au moins, un seul ordre naturel). Les étiquettes en sont tirées automatiquement."
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "promptFr",
+              "vocabId"
+            ]
           }
         ]
       }

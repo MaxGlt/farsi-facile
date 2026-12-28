@@ -8,6 +8,7 @@ import type { Exercise, VocabItem } from "@/schemas/content";
 import { ListeningExercise } from "./ListeningExercise";
 import { MatchExercise } from "./MatchExercise";
 import { McqExercise } from "./McqExercise";
+import { OrderExercise } from "./OrderExercise";
 import { TypingExercise } from "./TypingExercise";
 import type { ExerciseResult } from "./types";
 
@@ -27,6 +28,8 @@ export function ExerciseRenderer(props: {
       return <TypingExercise exercise={exercise} {...rest} />;
     case "listening":
       return <ListeningExercise exercise={exercise} {...rest} />;
+    case "order":
+      return <OrderExercise exercise={exercise} {...rest} />;
     default: {
       const unknown: never = exercise;
       throw new Error(`Type d'exercice inconnu : ${JSON.stringify(unknown)}`);

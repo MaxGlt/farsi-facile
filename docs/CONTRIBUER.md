@@ -56,6 +56,7 @@ La leçon apparaît automatiquement sur le site : aucun code à modifier.
 { "id": "a1-04-ex3", "type": "typing", "promptFr": "Écris « mère » en persan.", "answer": "مادر", "vocabId": "madar" }
 { "id": "a1-04-ex4", "type": "listening", "mode": "choose", "vocabId": "madar", "options": ["madar", "pedar"] }
 { "id": "a1-04-ex5", "type": "listening", "mode": "transcribe", "vocabId": "madar" }
+{ "id": "a1-04-ex6", "type": "order", "promptFr": "Remets les mots dans l'ordre : « C'est mon père. »", "vocabId": "in-pedar-e-man-ast" }
 ```
 
 Pensez aux débutants qui ne savent pas encore lire :
@@ -64,6 +65,8 @@ Pensez aux débutants qui ne savent pas encore lire :
 - Une consigne qui cite du persan donne sa prononciation entre parenthèses : « Ton ami te dit « مرسی » (mersi). »
 
 Les tests vérifient ces deux règles.
+
+Un exercice `order` découpe la phrase désignée par `vocabId` en étiquettes à remettre dans l'ordre. Choisissez une phrase d'au moins trois mots, dont **un seul ordre est naturel**. La translittération doit compter autant de mots que le persan, car chaque étiquette affiche les deux : c'est le cas de « pedar-e man » (پدر من), pas de « si-o pandj » (سی و پنج). Les tests le vérifient.
 
 Pour `typing` et `transcribe`, inutile de lister les variantes avec ou sans voyelles, avec ي/ك arabes ou avec un espace à la place du demi-espace : la correction les accepte déjà. L'élève peut aussi répondre en lettres françaises : la correction se fait alors sur `translit`. Si `acceptedAnswers` contient une réponse plus courte, ajoutez aussi sa translittération : `["هستم", "hastam"]`.
 
