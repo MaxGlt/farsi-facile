@@ -6,7 +6,7 @@ Site gratuit et open source pour apprendre le persan (farsi), pour les francopho
 
 - **Alphabet** : les 32 lettres, leurs 4 formes, leur son et des mots d'exemple, avec un quiz pour les reconnaître.
 - **Leçons A1** : vocabulaire avec persan, translittération et traduction, que l'on peut afficher ou masquer.
-- **Exercices** : QCM, association mot/image, écriture au clavier virtuel (alphabet persan ou lettres françaises), écoute.
+- **Exercices** : QCM, association mot/image, mots à remettre dans l'ordre, écriture au clavier virtuel (alphabet persan ou lettres françaises), écoute.
 - **Nombres** : lire, dire et écrire les nombres de 1 à 100 en chiffres persans (۰ à ۹).
 - **Révision espacée** (algorithme SM-2) des mots appris : persan → français, français → persan ou à l'écoute.
 - **Progression** : série de jours, mots appris, leçons terminées. Une leçon commencée reprend où l'on s'était arrêté. Tout est stocké uniquement dans le navigateur ; on peut l'exporter dans un fichier et l'importer sur un autre appareil.
@@ -70,8 +70,8 @@ Voir [docs/CONTRIBUER.md](docs/CONTRIBUER.md) pour écrire une leçon (aucune co
 ## Feuille de route
 
 **v0.2 : compléter l'A1**
-- Leçons faites : salutations, chiffres, couleurs, se présenter, la famille, la nourriture, les jours, « être », « avoir », les nombres jusqu'à 100 et l'âge.
-- Audio des leçons 7 à 11 (jours, « être », « avoir », nombres de 11 à 100), à générer avec `scripts/generate-audio.py` ou à enregistrer.
+- Leçons faites : salutations, chiffres, couleurs, se présenter, la famille, la nourriture, les jours, « être », « avoir », les nombres jusqu'à 100 et l'âge, l'ezâfe.
+- Audio des leçons 7 à 12 (jours, « être », « avoir », nombres de 11 à 100, ezâfe), à générer avec `scripts/generate-audio.py` ou à enregistrer.
 - Remplacer la voix de synthèse par des enregistrements de locuteurs natifs (appel à contributions), en commençant par les noms de lettres.
 - Fait : exercices dédiés pour lire, dire et écrire un nombre en chiffres persans (page Nombres).
 
@@ -85,9 +85,10 @@ Voir [docs/CONTRIBUER.md](docs/CONTRIBUER.md) pour écrire une leçon (aucune co
 
 **v0.4 : niveaux A2 et B1**
 - Dialogues (nouveau type de bloc dans le schéma) et compréhension de textes courts.
-- Grammaire : ezâfe, conjugaison au présent et au passé, pluriels (ها / ان).
+- Grammaire : conjugaison au présent et au passé, pluriels (ها / ان).
 - Variantes dari (Afghanistan) et tadjike, signalées par un badge comme pour le registre.
-- Exercices : remettre des mots dans l'ordre, compléter une phrase, dictée.
+- Exercices : compléter une phrase, dictée.
+- Fait, dès l'A1 : l'ezâfe et l'exercice « remettre les mots dans l'ordre ».
 
 **v0.5 : comptes utilisateurs (optionnels)**
 - Synchronisation multi-appareils via un backend gratuit (Supabase ou PocketBase auto-hébergé), avec un adaptateur `StateStorage` à la place de localStorage.
