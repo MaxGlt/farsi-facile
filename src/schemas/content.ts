@@ -107,7 +107,14 @@ const ListeningSchema = z.object({
   acceptedAnswers: z.array(NonEmpty).optional(),
 });
 
-export const ExerciseSchema = z.discriminatedUnion("type", [McqSchema, MatchSchema, TypingSchema, ListeningSchema]);
+const OrderSchema = z.object({
+  id: Id,
+  type: z.literal("order"),
+  promptFr: NonEmpty,
+  vocabId: Id.describe("Phrase du vocabulaire à reconstituer (3 mots au moins, un seul ordre naturel). Les étiquettes en sont tirées automatiquement."),
+});
+
+export const ExerciseSchema = z.discriminatedUnion("type", [McqSchema, MatchSchema, TypingSchema, ListeningSchema, OrderSchema]);
 
 export const LessonSchema = z
   .object({
@@ -154,6 +161,9 @@ export const LessonSchema = z
               ctx.addIssue({ code: "custom", path: [...base, "options"], message: "en mode « choose », options doit contenir vocabId" });
             ex.options?.forEach((o, j) => check(o, [...base, "options", j]));
           }
+          break;
+        case "order":
+          check(ex.vocabId, [...base, "vocabId"]);
           break;
         case "typing":
           break;

@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "a1-12-ezafe",
+  "level": "A1",
+  "order": 12,
+  "title": { "fr": "Relier les mots : l'ezâfe", "fa": "اضافه" },
+  "descriptionFr": "Dire « mon livre », « une fleur rouge » ou « la maison de… » grâce à un petit son : -e.",
+  "estimatedMinutes": 10,
+  "prerequisites": ["a1-11-dizaines"],
+  "objectivesFr": [
+    "Relier un nom à son possesseur ou à un adjectif avec -e",
+    "Savoir quand l'ezâfe se prononce -ye",
+    "Construire une phrase complète, le verbe à la fin"
+  ],
+  "vocabulary": [
+    { "id": "ketab", "fa": "کتاب", "faVowelled": "کِتاب", "translit": "ketâb", "romanization": "ketāb", "fr": "livre" },
+    { "id": "ketab-e-man", "fa": "کتاب من", "faVowelled": "کِتابِ مَن", "translit": "ketâb-e man", "romanization": "ketāb-e man", "fr": "mon livre", "noteFr": "Mot à mot : « livre de moi ». Le petit -e qui relie les deux mots s'appelle l'ezâfe. On le prononce toujours, mais en général on ne l'écrit pas." },
+    { "id": "dust", "fa": "دوست", "faVowelled": "دوست", "translit": "doust", "romanization": "dust", "fr": "ami(e)" },
+    { "id": "dust-e-man", "fa": "دوست من", "faVowelled": "دوستِ مَن", "translit": "doust-e man", "romanization": "dust-e man", "fr": "mon ami(e)" },
+    { "id": "gol", "fa": "گل", "faVowelled": "گُل", "translit": "gol", "romanization": "gol", "fr": "fleur" },
+    { "id": "gol-e-ghermez", "fa": "گل قرمز", "faVowelled": "گُلِ قِرمِز", "translit": "gol-e ghermez", "romanization": "gol-e qermez", "fr": "fleur rouge", "noteFr": "L'ezâfe relie aussi un nom à son adjectif, qui se place après, comme souvent en français." },
+    { "id": "gol-ghermez-ast", "fa": "گل قرمز است.", "faVowelled": "گُل قِرمِز اَست.", "translit": "gol ghermez ast.", "romanization": "gol qermez ast.", "fr": "La fleur est rouge.", "noteFr": "Ici, pas d'ezâfe : « rouge » n'est pas collé au nom, il va avec le verbe است (ast), « est »." },
+    { "id": "khane", "fa": "خانه", "faVowelled": "خانِه", "translit": "khâné", "romanization": "xāne", "fr": "maison", "noteFr": "À l'oral, on dit souvent « khouné »." },
+    { "id": "khane-ye-ma-bozorg-ast", "fa": "خانهٔ ما بزرگ است.", "faVowelled": "خانِهٔ ما بُزُرگ اَست.", "translit": "khâné-ye mâ bozorg ast.", "romanization": "xāne-ye mā bozorg ast.", "fr": "Notre maison est grande.", "noteFr": "Après une voyelle, l'ezâfe se prononce -ye. Après un ه final muet, on peut l'écrire avec un petit signe : خانهٔ. On rencontre aussi خانه‌ی. بزرگ (bozorg) veut dire « grand »." },
+    { "id": "in-ketab-e-man-ast", "fa": "این کتاب من است.", "faVowelled": "این کِتابِ مَن اَست.", "translit": "in ketâb-e man ast.", "romanization": "in ketāb-e man ast.", "fr": "C'est mon livre." },
+    { "id": "esm-e-dust-e-man", "fa": "اسم دوست من مریم است.", "faVowelled": "اِسمِ دوستِ مَن مَریَم اَست.", "translit": "esm-e doust-e man Maryam ast.", "romanization": "esm-e dust-e man Maryam ast.", "fr": "Mon amie s'appelle Maryam.", "noteFr": "Les ezâfe s'enchaînent. Mot à mot : « le nom de l'amie de moi est Maryam »." }
+  ],
+  "exercises": [
+    { "id": "a1-12-ex1", "type": "match", "promptFr": "Associe chaque expression à sa traduction.", "pairs": [
+      { "vocabId": "ketab-e-man", "with": "fr" },
+      { "vocabId": "dust-e-man", "with": "fr" },
+      { "vocabId": "gol-e-ghermez", "with": "fr" },
+      { "vocabId": "khane", "with": "fr" }
+    ] },
+    { "id": "a1-12-ex2", "type": "mcq", "direction": "fr-to-fa", "promptFr": "Comment dit-on « mon ami(e) » ?", "options": ["dust", "dust-e-man", "ketab-e-man"], "answer": "dust-e-man" },
+    { "id": "a1-12-ex3", "type": "mcq", "direction": "fa-to-fr", "promptFr": "Y a-t-il un -e entre « gol » et « ghermez » ? Que veut dire cette phrase ?", "options": ["gol-ghermez-ast", "gol-e-ghermez", "gol"], "answer": "gol-ghermez-ast" },
+    { "id": "a1-12-ex4", "type": "order", "promptFr": "Remets les mots dans l'ordre : « C'est mon livre. »", "vocabId": "in-ketab-e-man-ast" },
+    { "id": "a1-12-ex5", "type": "order", "promptFr": "Remets les mots dans l'ordre : « Notre maison est grande. »", "vocabId": "khane-ye-ma-bozorg-ast" },
+    { "id": "a1-12-ex6", "type": "order", "promptFr": "Remets les mots dans l'ordre : « Mon amie s'appelle Maryam. »", "vocabId": "esm-e-dust-e-man" },
+    { "id": "a1-12-ex7", "type": "typing", "promptFr": "Écris « mon livre » en persan.", "answer": "کتاب من", "vocabId": "ketab-e-man" }
+  ]
+}
